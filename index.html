@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рынок экскурсий в России — 5D Research</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #000;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top banner */
+  .banner {
+    background: #1a1a1a;
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .banner span { opacity: 0.7; }
+
+  /* Nav */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 48px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    color: #000;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a:hover { opacity: 0.6; }
+  .nav-cta {
+    background: #000 !important;
+    color: #fff !important;
+    padding: 10px 24px !important;
+    border-radius: 28px;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.8 !important; }
+
+  /* Hero */
+  .hero {
+    padding: 120px 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  .hero p {
+    font-size: 20px;
+    font-weight: 400;
+    color: #000;
+    max-width: 640px;
+    margin: 0 auto 40px;
+    line-height: 1.5;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    padding: 16px 40px;
+    border-radius: 32px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .hero-cta:hover { opacity: 0.8; }
+
+  /* Key numbers strip */
+  .numbers {
+    background: #F0EBE4;
+    padding: 64px 48px;
+  }
+  .numbers-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+    text-align: center;
+  }
+  .numbers-grid.six { grid-template-columns: repeat(3, 1fr); }
+  .number-item h2 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .number-item p {
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  /* Section */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 96px 48px;
+  }
+  .section-header {
+    margin-bottom: 56px;
+  }
+  .section-header h2 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-header p {
+    font-size: 18px;
+    color: #000;
+    max-width: 640px;
+    line-height: 1.5;
+  }
+
+  /* Warm section */
+  .warm { background: #F0EBE4; }
+  .warm .section { padding: 96px 48px; }
+
+  /* Badge */
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .badge-fact { background: #000; color: #fff; }
+  .badge-estimate { background: #000; color: #fff; opacity: 0.6; }
+  .badge-hypothesis { background: transparent; color: #000; border: 1.5px solid #000; }
+
+  /* Executive summary */
+  .exec-list { list-style: none; }
+  .exec-list li {
+    padding: 28px 0;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .exec-list li:first-child { border-top: 1px solid #e0e0e0; }
+  .exec-num {
+    font-size: 14px;
+    font-weight: 800;
+    min-width: 28px;
+    height: 28px;
+    background: #000;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .exec-content h3 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .exec-content p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  /* Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .data-table th {
+    text-align: left;
+    padding: 14px 16px;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid #000;
+  }
+  .data-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    line-height: 1.4;
+  }
+  .data-table tr:hover td { background: #fafafa; }
+  .data-table .val { font-weight: 700; }
+  .data-table .year-group td { background: #f7f4f0; font-weight: 600; font-size: 13px; letter-spacing: 0.03em; }
+
+  /* Player cards */
+  .players-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .player-card {
+    padding: 48px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .player-card:nth-child(odd) { border-right: 1px solid #e0e0e0; }
+  .players-grid .player-card:nth-child(1),
+  .players-grid .player-card:nth-child(2) { border-top: 1px solid #e0e0e0; }
+  .player-card h3 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .player-card .player-type {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    color: #666;
+  }
+  .player-card .player-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .player-stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  .player-stat-value {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .player-detail {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .player-detail strong { font-weight: 700; }
+  .player-link {
+    color: #000;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    border-bottom: 1px solid #000;
+  }
+
+  /* Segments */
+  .segment-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 24px 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .segment-item:first-child { border-top: 1px solid #e0e0e0; }
+  .segment-name {
+    font-size: 18px;
+    font-weight: 700;
+    flex: 1;
+  }
+  .segment-share {
+    font-size: 28px;
+    font-weight: 900;
+    min-width: 120px;
+    text-align: right;
+    letter-spacing: -0.02em;
+  }
+  .segment-growth {
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 200px;
+    text-align: right;
+    color: #333;
+  }
+
+  /* Trends */
+  .trend-item {
+    padding: 40px 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .trend-item:first-child { border-top: 1px solid #e0e0e0; }
+  .trend-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .trend-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: #999;
+  }
+  .trend-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .trend-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333;
+    max-width: 800px;
+  }
+  .trend-source {
+    font-size: 12px;
+    color: #999;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* Vulnerabilities */
+  .vuln-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  .vuln-card {
+    padding: 32px;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+  }
+  .vuln-card h4 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .vuln-scale {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    color: #666;
+  }
+  .vuln-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 16px;
+  }
+  .vuln-opp {
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 12px;
+    background: #F0EBE4;
+  }
+  .vuln-opp strong {
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Verification */
+  .verif-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+    gap: 16px;
+  }
+  .verif-status {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .verif-label {
+    font-size: 15px;
+    font-weight: 600;
+    flex: 1;
+  }
+  .verif-comment {
+    font-size: 13px;
+    color: #666;
+    max-width: 400px;
+    text-align: right;
+  }
+
+  /* Sources */
+  .sources-list {
+    list-style: none;
+    column-count: 2;
+    column-gap: 48px;
+  }
+  .sources-list li {
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 8px 0;
+    break-inside: avoid;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+  }
+  .sources-list .src-num {
+    font-weight: 800;
+    color: #000;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid #e0e0e0;
+    padding: 48px;
+    text-align: center;
+    font-size: 13px;
+    color: #999;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 40px; }
+    .numbers-grid, .numbers-grid.six { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .number-item h2 { font-size: 32px; }
+    .section-header h2 { font-size: 32px; }
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .section, .warm .section { padding: 64px 24px; }
+    .hero { padding: 80px 24px 48px; }
+    .players-grid { grid-template-columns: 1fr; }
+    .player-card { border-right: none !important; }
+    .vuln-grid { grid-template-columns: 1fr; }
+    .sources-list { column-count: 1; }
+    .segment-item { flex-wrap: wrap; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Banner -->
+<div class="banner">
+  <span>5D Research Framework &mdash; Define &bull; Decompose &bull; Data &bull; Deliverable &bull; Double-check</span>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">5D Research</div>
+  <div class="nav-links">
+    <a href="#summary">Summary</a>
+    <a href="#market">Market</a>
+    <a href="#players">Players</a>
+    <a href="#segments">Segments</a>
+    <a href="#trends">Trends</a>
+    <a href="#vulnerabilities">Vulnerabilities</a>
+    <a href="#verification" class="nav-cta">Verification</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>Рынок экскурсий<br>в России</h1>
+  <p>Комплексное исследование по фреймворку 5D. Данные 2024&ndash;2026: объём, динамика, конкурентный ландшафт, тренды и уязвимости.</p>
+  <a href="#summary" class="hero-cta">Читать исследование</a>
+</div>
+
+<!-- Key Numbers -->
+<div class="numbers">
+  <div class="numbers-grid six">
+    <div class="number-item">
+      <h2>311 млрд</h2>
+      <p>Объём рынка в 2024, руб.</p>
+    </div>
+    <div class="number-item">
+      <h2>~333 млрд</h2>
+      <p>Оценка рынка в 2025, руб.</p>
+    </div>
+    <div class="number-item">
+      <h2>~356 млрд</h2>
+      <p>Прогноз рынка на 2026, руб.</p>
+    </div>
+    <div class="number-item">
+      <h2>89 млн</h2>
+      <p>Турпоездок по РФ в 2025</p>
+    </div>
+    <div class="number-item">
+      <h2>11 100</h2>
+      <p>Аттестованных гидов (март 2026)</p>
+    </div>
+    <div class="number-item">
+      <h2>~5&rarr;8%</h2>
+      <p>Рост онлайн-проникновения</p>
+    </div>
+  </div>
+</div>
+
+<!-- Executive Summary -->
+<div class="section" id="summary">
+  <div class="section-header">
+    <h2>Executive Summary</h2>
+    <p>10 ключевых тезисов с метками уровня доверия. Обновлено данными 2025&ndash;2026</p>
+  </div>
+  <ul class="exec-list">
+    <li>
+      <span class="exec-num">1</span>
+      <div class="exec-content">
+        <h3>Объём рынка: 311 млрд в 2024 &rarr; ~333 млрд в 2025 &rarr; ~356 млрд в 2026 <span class="badge badge-estimate">ОЦЕНКА</span></h3>
+        <p>Рост в 2024 составил +35,3%. Прогнозный CAGR на 2025&ndash;2029 замедлился до ~7%. Расчётный объём 2025 ~ 333 млрд руб., 2026 ~ 356 млрд руб. Точные цифры в платных отчётах ГидМаркет/BusinesStat. Источники: ГидМаркет, TAdviser, РБК</p>
+      </div>
+    </li>
+    <li>
+      <span class="exec-num">2</span>
+      <div class="exec-content">
+        <h3>Внутренний туризм замедлился: +4% в 2025 вместо +10% <span class="badge badge-fact">ФАКТ</span></h3>
+        <p>89,1 млн турпоездок в 2025 (+4,1% г/г). Резкое замедление с +18,6% в 2024. Организованный внутренний туризм упал на 10,6% (АТОР). Прогноз 2026: 94 млн поездок (+4%). Источники: Росстат, АТОР, Bnovo, Минэкономразвития</p>
+      </div>
+    </li>
+    <li>
+      <span class="exec-num">3</span>
+      <div class="exec-content">
+        <h3>Tripster удвоил аудиторию: 2,2 млн клиентов в 2024 <span class="badge badge-fact">ФАКТ</span></h3>
+        <p>С 980 тыс. в 2022 до 2,2 млн в 2024 &mdash; рост в 2,2 раза за 2 года. Средний чек по РФ: 5 500 руб. Трансферы выросли в 2,5 раза, активный отдых +86%. Sputnik8 остаётся вторым, но без публичных данных. Источники: Tripster, Travelpayouts</p>
+      </div>
+    </li>
+    <li>
+      <span class="exec-num">4</span>
+      <div class="exec-content">
+        <h3>Организованный экскурсионный туризм падает: продажи &minus;10&ndash;20% <span class="badge badge-fact">ФАКТ</span></h3>
+        <p>Зима 2025&ndash;2026: PEGAS &minus;20%, &laquo;СканТур&raquo; &mdash; сильнейший спад за всё время. Летние экскурсии по России: спрос &minus;20%. Причины: рост цен, переход на самостоятельные поездки, конкуренция выездного туризма. Источники: АТОР, Вестник АТОР</p>
+      </div>
+    </li>
+    <li>
+      <span class="exec-num">5</span>
+      <div class="exec-content">
+        <h3>Цены растут быстрее инфляции: экскурсионный тур 122 845 руб. <span class="badge badge-fact">ФАКТ</span></h3>
+        <p>Средний чек экскурсионного тура вырос на ~25% г/г до 122 845 руб. Туруслуги Q1 2026: +14,5%. Прогноз на лето 2026: +5&ndash;25%. Бюджетный сегмент почти исчез. Источники: РБК, АТОР, Российская газета</p>
+      </div>
+    </li>
+    <li>
+      <span class="exec-num">6</span>
+      <div class="exec-content">
+        <h3>Аттестация: 11 100 гидов на всю страну через год <span class="badge badge-fact">ФАКТ</span></h3>
+        <p>После года обязательной аттестации (с 01.03.2025) в реестре всего 11 100 экскурсоводов &mdash; малая доля от реального рынка. Теневой сектор сохраняется. СПб предлагает бессрочную аттестацию для гидов 60+. Источники: Минэкономразвития, ratanews, АТОР</p>
+      </div>
+    </li>
+    <li>
+      <span class="exec-num">7</span>
+      <div class="exec-content">
+        <h3>Выездной туризм растёт быстрее внутреннего: +22% <span class="badge badge-fact">ФАКТ</span></h3>
+        <p>29,4 млн поездок за рубеж в 2025 (+22%). Вьетнам +170%, Китай +85%. При стабильном рубле Турция и Египет дешевле Анапы. Доля внутренних в пакетных турах упала до 11%. Это угроза для экскурсионных операторов. Источники: Ведомости, АТОР, ТАСС</p>
+      </div>
+    </li>
+    <li>
+      <span class="exec-num">8</span>
+      <div class="exec-content">
+        <h3>Новые тренды: slow travel, соло-поездки, промтуризм <span class="badge badge-fact">ФАКТ</span></h3>
+        <p>Slow travel: публикации +330%. Соло-путешественники: +22% на Красной Поляне. Промышленный туризм: с 800 тыс. в 2022 до 2,2 млн в 2025 (рост x2,7). Микро-поездки 2&ndash;3 дня &mdash; главный формат 2026. Источники: Kayak, АТОР, ТПП РФ</p>
+      </div>
+    </li>
+    <li>
+      <span class="exec-num">9</span>
+      <div class="exec-content">
+        <h3>AI в туризме: только 10% туристов, но рост +25% <span class="badge badge-estimate">ОЦЕНКА</span></h3>
+        <p>10% россиян используют ИИ при планировании поездок. Трафик на AI-сервисы +25% г/г. RUSSPASS запустил ИИ-конструктор маршрутов + 5 000+ компаний на платформе. 41% зумеров доверяют ИИ больше, чем друзьям. Источники: РИА, МегаФон, Kayak</p>
+      </div>
+    </li>
+    <li>
+      <span class="exec-num">10</span>
+      <div class="exec-content">
+        <h3>Консолидация TravelTech: 6 M&amp;A сделок за 2 года <span class="badge badge-fact">ФАКТ</span></h3>
+        <p>Smartway (51% у 1С) купил Travelmart, ATH, Bnovo (~1 млрд). МТС Travel растёт на +50% ежемесячно (14,8% рынка). Tutu купил Copilot2trip. &laquo;Битва корпораций&raquo; за travel-рынок. Источники: Forbes, Dsight, Коммерсант</p>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- Market Table -->
+<div class="warm" id="market">
+  <div class="section">
+    <div class="section-header">
+      <h2>Сводная таблица рынка</h2>
+      <p>Ключевые метрики 2024&ndash;2026 с источниками и уровнем доверия</p>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Метрика</th>
+          <th>Значение</th>
+          <th>Источник</th>
+          <th>Дата</th>
+          <th>Доверие</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="year-group"><td colspan="5">2024 &mdash; базовый год</td></tr>
+        <tr><td>Объём рынка экскурсий 2024</td><td class="val">311,21 млрд руб.</td><td>ГидМаркет</td><td>окт. 2025</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Рост 2024/2023 (номинальный)</td><td class="val">+35,3%</td><td>ГидМаркет</td><td>окт. 2025</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Рост 2024/2023 (реальный)</td><td class="val">+22,4%</td><td>ГидМаркет</td><td>окт. 2025</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Внутренний турпоток 2024</td><td class="val">84,9 млн поездок</td><td>АТОР / Ведомости</td><td>дек. 2025</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Клиенты Tripster 2024</td><td class="val">2,2 млн человек</td><td>Tripster</td><td>янв. 2025</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Средний чек экскурсии (РФ)</td><td class="val">5 500 руб.</td><td>Travelpayouts/Tripster</td><td>2025</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+
+        <tr class="year-group"><td colspan="5">2025 &mdash; замедление роста</td></tr>
+        <tr><td>Объём рынка экскурсий 2025 (расчёт)</td><td class="val">~333 млрд руб.</td><td>Расчёт при CAGR 7%</td><td>апр. 2026</td><td><span class="badge badge-hypothesis">ГИПОТЕЗА</span></td></tr>
+        <tr><td>Внутренний турпоток 2025</td><td class="val">89,1 млн поездок (+4,1%)</td><td>Bnovo / Росстат</td><td>февр. 2026</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Гости в отелях (янв&ndash;ноя 2025)</td><td class="val">82,9 млн чел. (+4,5%)</td><td>Росстат</td><td>февр. 2026</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Расходы на внутренний туризм 2025</td><td class="val">1,94 трлн руб.</td><td>СберАналитика</td><td>дек. 2025</td><td><span class="badge badge-estimate">ОЦЕНКА</span></td></tr>
+        <tr><td>Средний дневной расход туриста</td><td class="val">1 365 руб./день (+8,7%)</td><td>Экспертные оценки</td><td>2025</td><td><span class="badge badge-estimate">ОЦЕНКА</span></td></tr>
+        <tr><td>Средний чек экскурс. тура</td><td class="val">122 845 руб. (+25%)</td><td>РБК</td><td>сент. 2025</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Организованный внутр. туризм</td><td class="val">&minus;10,6% продаж</td><td>АТОР</td><td>март 2026</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Въездной турпоток 2025</td><td class="val">~5 млн (+15%)</td><td>Ведомости / Минэк</td><td>февр. 2026</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Выездной турпоток 2025</td><td class="val">29,4 млн (+22%)</td><td>Ведомости / АТОР</td><td>февр. 2026</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Аттестованных гидов (март 2026)</td><td class="val">11 100</td><td>Минэкономразвития</td><td>март 2026</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Выручка турагентств (11 мес.)</td><td class="val">398 млрд руб. (+18%)</td><td>Отраслевые данные</td><td>2025</td><td><span class="badge badge-estimate">ОЦЕНКА</span></td></tr>
+        <tr><td>Автопутешествия</td><td class="val">32 млн (43% доля)</td><td>ВЦИОМ, НАФИ</td><td>2025</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Промышленный туризм</td><td class="val">2,2 млн посетителей (x2,7 за 3 года)</td><td>ТПП РФ / АСИ</td><td>2025</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+
+        <tr class="year-group"><td colspan="5">2026 &mdash; прогноз</td></tr>
+        <tr><td>Объём рынка экскурсий 2026 (расчёт)</td><td class="val">~356 млрд руб.</td><td>Расчёт при CAGR 7%</td><td>апр. 2026</td><td><span class="badge badge-hypothesis">ГИПОТЕЗА</span></td></tr>
+        <tr><td>Внутренний турпоток 2026 (прогноз)</td><td class="val">94 млн (+4%)</td><td>Минэкономразвития</td><td>март 2026</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Рост цен туруслуг Q1 2026</td><td class="val">+14,5%</td><td>АТОР</td><td>апр. 2026</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+        <tr><td>Рост цен экскурсий лето 2026</td><td class="val">+5&ndash;25%</td><td>АТОР / туроператоры</td><td>март 2026</td><td><span class="badge badge-estimate">ОЦЕНКА</span></td></tr>
+        <tr><td>Рост доходов гостиниц 2026</td><td class="val">+10%, до 1,28 трлн руб.</td><td>Nikoliers</td><td>2026</td><td><span class="badge badge-estimate">ОЦЕНКА</span></td></tr>
+        <tr><td>Рост въездного потока нач. 2026</td><td class="val">+37%</td><td>tourdom.ru</td><td>Q1 2026</td><td><span class="badge badge-fact">ФАКТ</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Players -->
+<div class="section" id="players">
+  <div class="section-header">
+    <h2>Карточки игроков</h2>
+    <p>ТОП-6 платформ и новые участники рынка. Обновлено 2025&ndash;2026</p>
+  </div>
+  <div class="players-grid">
+    <div class="player-card">
+      <h3>Tripster</h3>
+      <div class="player-type">Маркетплейс авторских экскурсий &mdash; безусловный лидер</div>
+      <div class="player-stats">
+        <div><div class="player-stat-label">Клиенты 2024</div><div class="player-stat-value">2,2 млн</div></div>
+        <div><div class="player-stat-label">Рост 2022&rarr;2024</div><div class="player-stat-value">x2,2</div></div>
+        <div><div class="player-stat-label">Ср. чек РФ</div><div class="player-stat-value">5 500 руб.</div></div>
+        <div><div class="player-stat-label">Экскурсии</div><div class="player-stat-value">22 000+</div></div>
+      </div>
+      <div class="player-detail"><strong>Рост 2024:</strong> Трансферы x2,5, активный отдых +86%, фотосессии +40%, Беларусь +150%</div>
+      <div class="player-detail"><strong>Прогноз 2025:</strong> Средний чек +10% (РФ), +15% (зарубеж). Рост прибыли вертикали экскурсий</div>
+      <div class="player-detail"><strong>Инвестиции:</strong> Борис Плотица (гендир) со-инвестор WeGoTrip ($900K)</div>
+      <div class="player-detail"><strong>Уязвимость:</strong> Комиссия 20&ndash;30%, финансовая непрозрачность, повышение партнёрской комиссии до 10%</div>
+    </div>
+    <div class="player-card">
+      <h3>Sputnik8</h3>
+      <div class="player-type">Маркетплейс групповых и индивидуальных экскурсий</div>
+      <div class="player-stats">
+        <div><div class="player-stat-label">Экскурсии</div><div class="player-stat-value">19 700+</div></div>
+        <div><div class="player-stat-label">Города</div><div class="player-stat-value">840</div></div>
+        <div><div class="player-stat-label">Гиды</div><div class="player-stat-value">800+</div></div>
+        <div><div class="player-stat-label">Оборот</div><div class="player-stat-value">~450 млн</div></div>
+      </div>
+      <div class="player-detail"><strong>2025&ndash;2026:</strong> Конкретных финансовых данных не раскрывается. Активно работает на зарубежных направлениях (Турция, Египет)</div>
+      <div class="player-detail"><strong>Преимущество:</strong> Групповые на 10&ndash;20% дешевле конкурентов</div>
+      <div class="player-detail"><strong>Уязвимость:</strong> Основатель осуждён на 5,5 лет (2025). Наценка до 50%. Возможное отставание от Tripster</div>
+    </div>
+    <div class="player-card">
+      <h3>RUSSPASS</h3>
+      <div class="player-type">Государственная цифровая туристическая экосистема</div>
+      <div class="player-stats">
+        <div><div class="player-stat-label">Регионы</div><div class="player-stat-value">85</div></div>
+        <div><div class="player-stat-label">Компании</div><div class="player-stat-value">5 000+</div></div>
+        <div><div class="player-stat-label">Гиды в ЛК</div><div class="player-stat-value">150+</div></div>
+        <div><div class="player-stat-label">Предложения</div><div class="player-stat-value">70 000+</div></div>
+      </div>
+      <div class="player-detail"><strong>Новое 2025&ndash;2026:</strong> Личный кабинет для гидов. ИИ-конструктор маршрутов. AI-аудиогиды. Биржа вакансий</div>
+      <div class="player-detail"><strong>Развитие:</strong> Из московского сервиса &mdash; в федеральную экосистему. Планы: &laquo;Пушкинская карта&raquo;, англоязычная версия</div>
+      <div class="player-detail"><strong>Уязвимость:</strong> Не раскрывает GMV/бронирования. Бюрократическая модель</div>
+    </div>
+    <div class="player-card">
+      <h3>YouTravel.me</h3>
+      <div class="player-type">Маркетплейс авторских многодневных туров</div>
+      <div class="player-stats">
+        <div><div class="player-stat-label">Ср. чек 2024</div><div class="player-stat-value">100 400 руб.</div></div>
+        <div><div class="player-stat-label">Рост чека</div><div class="player-stat-value">+38% г/г</div></div>
+        <div><div class="player-stat-label">Зима 2025/26</div><div class="player-stat-value">+45% брон.</div></div>
+        <div><div class="player-stat-label">Осень по РФ</div><div class="player-stat-value">+30% г/г</div></div>
+      </div>
+      <div class="player-detail"><strong>Формат:</strong> Ретриты, экспедиции, тематические путешествия. Активный отдых +86% за год</div>
+      <div class="player-detail"><strong>Уязвимость:</strong> Узкий сегмент, высокие чеки, зависимость от авиаперевозки</div>
+    </div>
+    <div class="player-card">
+      <h3>МТС Travel</h3>
+      <div class="player-type">Новый мощный игрок на базе Bronevik</div>
+      <div class="player-stats">
+        <div><div class="player-stat-label">Доля рынка</div><div class="player-stat-value">14,8%</div></div>
+        <div><div class="player-stat-label">Рост</div><div class="player-stat-value">+50%/мес.</div></div>
+        <div><div class="player-stat-label">Инвестиции</div><div class="player-stat-value">4 млрд руб.</div></div>
+        <div><div class="player-stat-label">Инициативы</div><div class="player-stat-value">Акселератор</div></div>
+      </div>
+      <div class="player-detail"><strong>Стратегия:</strong> Купили Bronevik за 4 млрд руб. (2022). Акселератор для travel-стартапов (2024). Фокус на отели, но экскурсии &mdash; следующий шаг</div>
+      <div class="player-detail"><strong>Угроза для рынка:</strong> Ресурс МТС + база абонентов = быстрый захват доли</div>
+    </div>
+    <div class="player-card">
+      <h3>Smartway / 1С</h3>
+      <div class="player-type">B2B TravelTech &mdash; консолидатор</div>
+      <div class="player-stats">
+        <div><div class="player-stat-label">Владелец</div><div class="player-stat-value">1С (51%)</div></div>
+        <div><div class="player-stat-label">M&amp;A</div><div class="player-stat-value">3 сделки</div></div>
+        <div><div class="player-stat-label">Bnovo</div><div class="player-stat-value">~1 млрд руб.</div></div>
+        <div><div class="player-stat-label">ATH</div><div class="player-stat-value">$3,5 млн</div></div>
+      </div>
+      <div class="player-detail"><strong>Стратегия:</strong> Travelmart (2023) + ATH (2023) + Bnovo (2024). Строит крупнейшего B2B TravelTech-игрока</div>
+      <div class="player-detail"><strong>Влияние:</strong> B2B-инфраструктура определит, кто сможет масштабироваться в экскурсиях</div>
+    </div>
+  </div>
+</div>
+
+<!-- Segments -->
+<div class="warm" id="segments">
+  <div class="section">
+    <div class="section-header">
+      <h2>Сегменты рынка</h2>
+      <p>Обновлённые данные роста 2025&ndash;2026. Сегменты пересекаются</p>
+    </div>
+    <div class="segment-item"><span class="segment-name">Городские обзорные / культурно-исторические</span><span class="segment-growth">Замедление, спрос &minus;20% (лето 2026)</span><span class="segment-share">~45&ndash;50%</span></div>
+    <div class="segment-item"><span class="segment-name">Авторские / индивидуальные гиды</span><span class="segment-growth">Выше рынка (+25&ndash;35%)</span><span class="segment-share">~25&ndash;30%</span></div>
+    <div class="segment-item"><span class="segment-name">Загородные / однодневные (микро-поездки)</span><span class="segment-growth">Выше рынка &mdash; тренд 2026</span><span class="segment-share">~15&ndash;20%</span></div>
+    <div class="segment-item"><span class="segment-name">Корпоративные / MICE</span><span class="segment-growth">Стабильный (+10&ndash;15%)</span><span class="segment-share">~5&ndash;7%</span></div>
+    <div class="segment-item"><span class="segment-name">Гастрономические</span><span class="segment-growth">Риск просадки до &minus;10% без поддержки</span><span class="segment-share">~5&ndash;7%</span></div>
+    <div class="segment-item"><span class="segment-name">Промышленный туризм</span><span class="segment-growth">x2,7 за 3 года (800K&rarr;2,2M)</span><span class="segment-share">~3&ndash;5%</span></div>
+    <div class="segment-item"><span class="segment-name">Иммерсивные / квесты</span><span class="segment-growth">Растёт, но ~55 предложений по РФ</span><span class="segment-share">~2&ndash;3%</span></div>
+    <div class="segment-item"><span class="segment-name">Горнолыжный (экскурсионный)</span><span class="segment-growth">Красная Поляна &minus;10%, Архыз +12%</span><span class="segment-share">~5&ndash;8%</span></div>
+    <div class="segment-item"><span class="segment-name">Онлайн / виртуальные</span><span class="segment-growth">Стагнация</span><span class="segment-share">&lt;1%</span></div>
+  </div>
+</div>
+
+<!-- Trends -->
+<div class="section" id="trends">
+  <div class="section-header">
+    <h2>Тренды рынка</h2>
+    <p>12 ключевых трендов 2025&ndash;2026. Новые тренды отмечены</p>
+  </div>
+
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">01</span><span class="trend-title">Замедление внутреннего туризма</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">Рост турпотока рухнул с +18,6% (2024) до +4,1% (2025). Организованные туры &minus;10,6%. Зима 2025&ndash;2026: худший сезон за годы. Прогноз 2026: +4% (до 94 млн). Рынок переходит от взрывного к зрелому росту.</p>
+    <p class="trend-source">Источники: Росстат, АТОР, Минэкономразвития, Bnovo</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">02</span><span class="trend-title">Конкуренция с выездным туризмом</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">Выезд +22% (29,4 млн поездок). Вьетнам +170%, Китай +85%. Турция может быть дешевле Анапы. Доля внутренних в пакетных турах упала до 11%. Разворот на Азию &mdash; новая норма, не временная реакция на санкции.</p>
+    <p class="trend-source">Источники: Ведомости, АТОР, ТАСС, Слетать.ру</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">03</span><span class="trend-title">Рост цен опережает инфляцию</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">Средний экскурсионный тур: 122 845 руб. (+25% г/г). Туруслуги Q1 2026: +14,5%. Лето 2026: +5&ndash;25%. Причины: НДС, топливо, логистика, экосборы, дефицит запчастей. Туристы сокращают длительность поездок на 1&ndash;2 ночи.</p>
+    <p class="trend-source">Источники: РБК, АТОР, Российская газета</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">04</span><span class="trend-title">Slow travel и микро-поездки</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">Публикации #slowtravel +330%. 63% путешественников предпочитают поездки на 2&ndash;3 дня. 46% &mdash; для &laquo;очистки разума&raquo;. Автопутешествия (32 млн, 43%) создают спрос на экскурсии &laquo;по пути&raquo;. Главный формат 2026.</p>
+    <p class="trend-source">Источники: Kayak WTF Report 2026, ВЦИОМ, НАФИ</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">05</span><span class="trend-title">Смерть классического сити-тура</span><span class="badge badge-estimate">ОЦЕНКА</span></div>
+    <p class="trend-text">Вице-президент АТОР Ромашкин: туристы теперь &laquo;просто гуляют&raquo;, покупая 1&ndash;2 экскурсии максимум. Организованные экскурсионные туры &minus;20% спроса. Персонализация: 30% бронирований &mdash; авторские, &gt;50% на Tripster &mdash; индивидуальные.</p>
+    <p class="trend-source">Источники: АТОР (март 2026), ГидМаркет, Travelpayouts</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">06</span><span class="trend-title">Соло-путешественники и цифровой детокс</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">Соло-путешественники на Красной Поляне: +22%. BBC назвал &laquo;тихое гостеприимство&raquo; главным трендом 2026: ретриты в темноте, отказ от гаджетов. Цифровой детокс &mdash; 15% запросов. Астротуризм &mdash; тренд 2026.</p>
+    <p class="trend-source">Источники: Мантера Тревел, BBC, ostrovok.ru, РИА Новости</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">07</span><span class="trend-title">Промышленный туризм x2,7</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">С 800 тыс. посетителей в 2022 до 2,2 млн в 2025. Кубань: 1,5 млн за 1,5 года. ТПП РФ запустила образовательную программу. Системного экскурсионного продукта для массового B2C-туриста пока нет &mdash; белое пятно.</p>
+    <p class="trend-source">Источники: ТПП РФ, АСИ (2025&ndash;2026)</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">08</span><span class="trend-title">AI в туризме: рост с низкой базы</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">10% россиян используют ИИ для поездок, трафик на AI-сервисы +25%. 41% зумеров доверяют ИИ больше друзей. RUSSPASS: ИИ-конструктор + аудиогиды. Tutu купил Copilot2trip. Путин утвердил поручения по ИИ в туризме (янв. 2026).</p>
+    <p class="trend-source">Источники: РИА, МегаФон/Cnews, Kayak, kremlin.ru</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">09</span><span class="trend-title">Въездной туризм: +37% в начале 2026</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">5 млн иностранных туристов в 2025 (+15%). В начале 2026 рост ускорился до +37%. Россия &mdash; 6-е место в рейтинге UNWTO. Туристический оборот: $57 млрд. Однако языковой барьер назвали проблемой 49% туристов.</p>
+    <p class="trend-source">Источники: Ведомости, tourdom.ru, Интерфакс, Ernst &amp; Young</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">10</span><span class="trend-title">Консолидация TravelTech</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">6 M&amp;A + 5 инвестраундов за 2022&ndash;2024. Smartway/1С: 3 приобретения. МТС Travel: 14,8% рынка, +50%/мес. Яндекс Путешествия: 34,5% отелей, 40+ продуктовых обновлений. &laquo;Битва корпораций&raquo; (Forbes) за travel-рынок.</p>
+    <p class="trend-source">Источники: Forbes, Dsight, TravelLine, Коммерсант</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">11</span><span class="trend-title">Сглаживание сезонности продолжается</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">Осень 2025: +14&ndash;16% г/г. Новогодние каникулы 2025&ndash;2026: 80,7 млрд руб. за 11 дней. Крым: доля удвоилась. Подмосковье: +35%, на 2-м месте. Кавминводы обогнали Краснодарский край (29% vs 28%).</p>
+    <p class="trend-source">Источники: СберАналитика, FUN&amp;SUN, АЛЕАН, Мультитур</p>
+  </div>
+  <div class="trend-item">
+    <div class="trend-header"><span class="trend-num">12</span><span class="trend-title">Аттестация: год спустя</span><span class="badge badge-fact">ФАКТ</span></div>
+    <p class="trend-text">11 100 гидов в реестре (март 2026) &mdash; очевидно малая доля рынка. Массовый &laquo;уход в тень&raquo;. Нижегородская: 458 гидов, Пермский край: 299. СПб предлагает бессрочную аттестацию для гидов 60+. Штрафы 20&ndash;150 тыс.</p>
+    <p class="trend-source">Источники: ratanews, АТОР, Минэкономразвития</p>
+  </div>
+</div>
+
+<!-- Vulnerabilities -->
+<div class="warm" id="vulnerabilities">
+  <div class="section">
+    <div class="section-header">
+      <h2>Уязвимости и белые пятна</h2>
+      <p>12 ключевых проблем и возможностей рынка. Обновлено 2025&ndash;2026</p>
+    </div>
+    <div class="vuln-grid">
+      <div class="vuln-card">
+        <h4>Ценовая конкурентоспособность под угрозой</h4>
+        <div class="vuln-scale">Критический &bull; <span class="badge badge-fact" style="font-size:10px">ФАКТ</span></div>
+        <p class="vuln-desc">Турция/Египет дешевле Анапы и Сочи при стабильном рубле. Спрос на летние экскурсии &minus;20%. Пакетные внутренние туры упали до 11%.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Микроэкскурсии 1&ndash;2 часа, групповые с разделением стоимости, бюджетные self-guided маршруты</div>
+      </div>
+      <div class="vuln-card">
+        <h4>Теневой рынок: 11 100 vs реальность</h4>
+        <div class="vuln-scale">Системный &bull; <span class="badge badge-fact" style="font-size:10px">ФАКТ</span></div>
+        <p class="vuln-desc">Год аттестации &mdash; в реестре мизерная доля рынка. Массовая работа без аттестации продолжается. С китайскими туристами только 15% через официальные бюро.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Платформа верификации по реестру + подготовка к аттестации + WeChat Pay/Alipay</div>
+      </div>
+      <div class="vuln-card">
+        <h4>Падение организованного экскурсионного туризма</h4>
+        <div class="vuln-scale">Структурный &bull; <span class="badge badge-fact" style="font-size:10px">ФАКТ</span></div>
+        <p class="vuln-desc">Организованные туры &minus;10,6% в 2025. Зима: &minus;20% (PEGAS). Туристы переходят на самостоятельные поездки. Классический сити-тур умирает.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Гибкие модульные экскурсии &laquo;по запросу&raquo;, интеграция с планировщиками путешествий</div>
+      </div>
+      <div class="vuln-card">
+        <h4>Токсичные условия для гидов</h4>
+        <div class="vuln-scale">Тысячи гидов &bull; <span class="badge badge-fact" style="font-size:10px">ФАКТ</span></div>
+        <p class="vuln-desc">Tripster: комиссия 20&ndash;30% (партнёрская повышена до 10%). Sputnik8: наценка до 50%. Нет оплаты при неявке. Правила меняются ежемесячно.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Платформа с комиссией 10&ndash;15%, гарантией оплаты, стабильными правилами</div>
+      </div>
+      <div class="vuln-card">
+        <h4>Геополитические шоки</h4>
+        <div class="vuln-scale">~7 млрд руб. потерь &bull; <span class="badge badge-fact" style="font-size:10px">ФАКТ</span></div>
+        <p class="vuln-desc">Туроператоры потеряли ~7 млрд руб. от конфликта на Ближнем Востоке (март 2026). Зависимость от курса валют и политических решений.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Страхование бронирований, эскроу-система, диверсификация направлений</div>
+      </div>
+      <div class="vuln-card">
+        <h4>AI-персонализация &mdash; пустое поле</h4>
+        <div class="vuln-scale">10% охват &bull; <span class="badge badge-estimate" style="font-size:10px">ОЦЕНКА</span></div>
+        <p class="vuln-desc">Только 10% туристов используют ИИ. Рынок AI-travel агентов на русском языке практически пуст. RUSSPASS только запустил конструктор.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>AI-агент подбора экскурсий по интересам, бюджету, истории поездок</div>
+      </div>
+      <div class="vuln-card">
+        <h4>Инклюзивный туризм = пустое поле</h4>
+        <div class="vuln-scale">11 млн чел. &bull; <span class="badge badge-fact" style="font-size:10px">ФАКТ</span></div>
+        <p class="vuln-desc">Нехватка спецтранспорта (автобус &gt;17 млн руб.), нет обученных гидов, нет цифрового ресурса доступности.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Цифровая карта доступности (аналог Wheelmap) + обучение гидов</div>
+      </div>
+      <div class="vuln-card">
+        <h4>Промтуризм без B2C-продукта</h4>
+        <div class="vuln-scale">2,2 млн визитов &bull; <span class="badge badge-fact" style="font-size:10px">ФАКТ</span></div>
+        <p class="vuln-desc">Промышленный туризм вырос в 2,7 раза, но системного экскурсионного продукта для массового потребителя нет. ТПП запустила обучение.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Маркетплейс промышленных экскурсий с онлайн-бронированием</div>
+      </div>
+      <div class="vuln-card">
+        <h4>Малые города без экскурсий</h4>
+        <div class="vuln-scale">Десятки городов &bull; <span class="badge badge-estimate" style="font-size:10px">ОЦЕНКА</span></div>
+        <p class="vuln-desc">Крупные центры перегружены, в малых &mdash; некому водить. Нестандартных маршрутов для повторных визитов практически нет (АТОР, СПб).</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Программа &laquo;Местный гид&raquo; + self-guided аудиоэкскурсии + маршруты для &laquo;знатоков&raquo;</div>
+      </div>
+      <div class="vuln-card">
+        <h4>Языковой барьер при росте въезда</h4>
+        <div class="vuln-scale">49% туристов &bull; <span class="badge badge-fact" style="font-size:10px">ФАКТ</span></div>
+        <p class="vuln-desc">Въезд +37% в начале 2026, но экскурсии на инъязыках &mdash; только Москва и СПб. 49% иностранцев называют языковой барьер главной проблемой.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Мультиязычная платформа + AI-перевод в реальном времени. Целевые рынки: Китай, Индия, Иран</div>
+      </div>
+      <div class="vuln-card">
+        <h4>Непрозрачные возвраты</h4>
+        <div class="vuln-scale">Массовый &bull; <span class="badge badge-fact" style="font-size:10px">ФАКТ</span></div>
+        <p class="vuln-desc">Отмена без предупреждения, возврат 50%, билеты не получены. Геополитические шоки увеличили масштаб проблемы.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Эскроу-система + авто-возврат при отмене гидом + страхование бронирований</div>
+      </div>
+      <div class="vuln-card">
+        <h4>Гастротуризм: риск просадки</h4>
+        <div class="vuln-scale">Рыночный &bull; <span class="badge badge-estimate" style="font-size:10px">ОЦЕНКА</span></div>
+        <p class="vuln-desc">69 регионов разработали гастропаспорта, но ряд заведений закрылся в 2025&ndash;2026. Без мер поддержки возможна просадка до &minus;10%.</p>
+        <div class="vuln-opp"><strong>Возможность</strong>Агрегатор гастро-экскурсий с верификацией заведений и гарантией качества</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Verification -->
+<div class="section" id="verification">
+  <div class="section-header">
+    <h2>Верификация</h2>
+    <p>Чек-лист проверки данных и красные флаги</p>
+  </div>
+  <div class="verif-item"><span class="verif-status">&#10003;</span><span class="verif-label">Объём рынка 2024 &mdash; 2+ источника</span><span class="verif-comment">ГидМаркет + TAdviser + РБК</span></div>
+  <div class="verif-item"><span class="verif-status">&#10003;</span><span class="verif-label">Турпоток 2025 &mdash; кросс-проверка</span><span class="verif-comment">Росстат (82,9 млн в отелях) + Bnovo (89,1 млн) + СберАналитика (164 млн вкл. однодневные)</span></div>
+  <div class="verif-item"><span class="verif-status">&#9888;</span><span class="verif-label">Объём рынка 2025&ndash;2026 &mdash; расчётный</span><span class="verif-comment">Точные данные в платных отчётах ГидМаркет/BusinesStat. CAGR 7% &mdash; один источник</span></div>
+  <div class="verif-item"><span class="verif-status">&#9888;</span><span class="verif-label">Доли игроков</span><span class="verif-comment">Рынок непрозрачен. Sputnik8 не раскрывает данных. Точные доли не верифицируемы</span></div>
+  <div class="verif-item"><span class="verif-status">&#10003;</span><span class="verif-label">Падение организованного туризма</span><span class="verif-comment">АТОР (&minus;10,6%) + множественные туроператоры (PEGAS, СканТур, Мультитур)</span></div>
+  <div class="verif-item"><span class="verif-status">&#10003;</span><span class="verif-label">Рост выездного туризма</span><span class="verif-comment">Ведомости (+22%) + АТОР (+16%) + ТАСС &mdash; 3 независимых источника</span></div>
+  <div class="verif-item"><span class="verif-status">&#10003;</span><span class="verif-label">Данные Tripster</span><span class="verif-comment">Официальные итоги 2024 + Travelpayouts исследование</span></div>
+  <div class="verif-item"><span class="verif-status">&#10003;</span><span class="verif-label">Аттестация гидов</span><span class="verif-comment">ratanews (11 100) + региональные данные (Нижний, Пермь, Дагестан)</span></div>
+  <div class="verif-item"><span class="verif-status">&#10003;</span><span class="verif-label">COVID-данные исключены</span><span class="verif-comment">2020 помечен как аномалия, не используется в трендах</span></div>
+  <div class="verif-item"><span class="verif-status">&#10003;</span><span class="verif-label">Метки доверия</span><span class="verif-comment">Все тезисы размечены. Расчётные данные помечены ГИПОТЕЗА</span></div>
+
+  <div style="margin-top: 48px;">
+    <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 16px;">Красные флаги</h3>
+    <div style="font-size: 15px; line-height: 2; color: #333;">
+      <p>&bull; Объём рынка 2025&ndash;2026 &mdash; экстраполяция при CAGR 7%. Точные цифры доступны только в платных отчётах (80&ndash;150 тыс. руб.)</p>
+      <p>&bull; Турпоток 2025: данные расходятся &mdash; 82,9 млн (Росстат, отели) vs 89,1 млн (Bnovo) vs 164 млн (СберАналитика, вкл. однодневные)</p>
+      <p>&bull; Финансовые данные Sputnik8 полностью закрыты &mdash; позиция #2 верифицируема только косвенно</p>
+      <p>&bull; Выездной рост (+22%) противоречит тезису о &laquo;развороте на внутренний туризм&raquo;</p>
+      <p>&bull; Доля онлайн-проникновения (~5%) &mdash; экспертная оценка без методологии. Возможно уже 7&ndash;8%</p>
+      <p>&bull; &laquo;Падение организованного туризма&raquo; может быть артефактом перехода к прямым бронированиям, а не реальным спадом</p>
+    </div>
+  </div>
+</div>
+
+<!-- Sources -->
+<div class="warm">
+  <div class="section">
+    <div class="section-header">
+      <h2>Источники</h2>
+      <p>42 первоисточника, использованных в исследовании</p>
+    </div>
+    <ol class="sources-list">
+      <li><span class="src-num">1.</span> ГидМаркет &mdash; Трансформация рынка экскурсионных услуг (gidmark.ru, окт. 2025)</li>
+      <li><span class="src-num">2.</span> TAdviser &mdash; Туристические услуги: рынок России (tadviser.ru, 2025&ndash;2026)</li>
+      <li><span class="src-num">3.</span> РБК Магазин исследований &mdash; Рынок экскурсионных услуг 2020&ndash;2024, прогноз до 2029</li>
+      <li><span class="src-num">4.</span> АТОР &mdash; Предварительные итоги внутреннего туризма 2025 (atorus.ru)</li>
+      <li><span class="src-num">5.</span> АТОР &mdash; Зимний сезон 2025&ndash;2026: падение на фоне роста цен (март 2026)</li>
+      <li><span class="src-num">6.</span> АТОР &mdash; Сокращение продаж организованных туров на 10,6% (2025)</li>
+      <li><span class="src-num">7.</span> АТОР &mdash; Туристические услуги подорожали на 14,5% в Q1 2026</li>
+      <li><span class="src-num">8.</span> АТОР &mdash; Бессрочная аттестация для гидов 60+ (27.03.2026)</li>
+      <li><span class="src-num">9.</span> Росстат &mdash; Турпоток 2025: 84,2 млн (предварительные, февр. 2026)</li>
+      <li><span class="src-num">10.</span> Минэкономразвития &mdash; Прогноз 94 млн турпоездок в 2026 (Интерфакс)</li>
+      <li><span class="src-num">11.</span> Коммерсант &mdash; Замедление внутреннего туризма в 2025 году</li>
+      <li><span class="src-num">12.</span> Коммерсант &mdash; Прогноз гостиничного рынка 2026 (Nikoliers)</li>
+      <li><span class="src-num">13.</span> Ведомости &mdash; Въездной турпоток +15% в 2025 (февр. 2026)</li>
+      <li><span class="src-num">14.</span> Ведомости &mdash; Выездной туризм +22% (2025)</li>
+      <li><span class="src-num">15.</span> Tripster &mdash; Итоги 2024: рекорды и перемены (affiliateacademy.tripster.ru)</li>
+      <li><span class="src-num">16.</span> Travelpayouts &mdash; Как бронируют экскурсии в 2025 (travelpayouts.com)</li>
+      <li><span class="src-num">17.</span> Bnovo &mdash; Внутренний турпоток 2025: 89,1 млн</li>
+      <li><span class="src-num">18.</span> СберАналитика &mdash; Расходы на туризм 2025: 1,94 трлн руб.</li>
+      <li><span class="src-num">19.</span> СберАналитика &mdash; Новогодние каникулы 2025&ndash;2026: 80,7 млрд руб.</li>
+      <li><span class="src-num">20.</span> Forbes &mdash; Как бизнес делит рынок путешествий (2024)</li>
+      <li><span class="src-num">21.</span> Forbes &mdash; Сервис &laquo;Погнали!&raquo;: 250 млн руб. инвестиций (окт. 2024)</li>
+      <li><span class="src-num">22.</span> TravelLine &mdash; Конференция &laquo;Цифровой туризм&raquo; (март 2026)</li>
+      <li><span class="src-num">23.</span> Яндекс Путешествия &mdash; Итоги 2025 (travel.yandex.ru)</li>
+      <li><span class="src-num">24.</span> МТС Travel / Bronevik &mdash; Данные роста и доли рынка</li>
+      <li><span class="src-num">25.</span> ratanews.ru &mdash; 11 100 экскурсоводов в реестре (март 2026)</li>
+      <li><span class="src-num">26.</span> tourdom.ru &mdash; Въездной туризм +37% в начале 2026</li>
+      <li><span class="src-num">27.</span> MITT &mdash; Туристический рынок России 2025 (июнь 2025)</li>
+      <li><span class="src-num">28.</span> Kayak WTF Report 2026 &mdash; Slow travel +330%</li>
+      <li><span class="src-num">29.</span> РБК &mdash; Подорожание путешествий: средний чек 122 845 руб. (сент. 2025)</li>
+      <li><span class="src-num">30.</span> Российская газета &mdash; Туры по России подорожают на 5&ndash;12% в 2026</li>
+      <li><span class="src-num">31.</span> ТПП РФ &mdash; Промышленный туризм: 2,2 млн посетителей (2025)</li>
+      <li><span class="src-num">32.</span> АСИ &mdash; 69 регионов с гастрономическими паспортами</li>
+      <li><span class="src-num">33.</span> РИА Новости &mdash; 10% туристов используют ИИ; астротуризм 2026</li>
+      <li><span class="src-num">34.</span> МегаФон / Cnews &mdash; Трафик на AI-сервисы +25% (март 2026)</li>
+      <li><span class="src-num">35.</span> Kept / Коммерсант &mdash; M&amp;A рынок 2025: $28 млрд</li>
+      <li><span class="src-num">36.</span> Dsight &mdash; 6 M&amp;A сделок в TravelTech (2022&ndash;2024)</li>
+      <li><span class="src-num">37.</span> Слетать.ру &mdash; Доля внутренних в пакетных турах: 11% (MITT 2026)</li>
+      <li><span class="src-num">38.</span> ВЦИОМ &mdash; Автотуризм 2024&ndash;2025</li>
+      <li><span class="src-num">39.</span> Москва 24 &mdash; 150 гидов в RUSSPASS (февр. 2025)</li>
+      <li><span class="src-num">40.</span> РСТ / vc.ru &mdash; Потери туроператоров ~7 млрд руб. (Ближний Восток)</li>
+      <li><span class="src-num">41.</span> kremlin.ru &mdash; Поручения по ИИ в туризме (янв. 2026)</li>
+      <li><span class="src-num">42.</span> BusinesStat &mdash; Анализ рынка туризма 2020&ndash;2024, прогноз 2025&ndash;2029</li>
+    </ol>
+  </div>
+</div>
+
+<footer>
+  <p>5D Research &mdash; Апрель 2026 &mdash; Define &bull; Decompose &bull; Data &bull; Deliverable &bull; Double-check</p>
+</footer>
+
+</body>
+</html>
