@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sputnik8 — Стратегия роста x3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #000;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .banner {
+    background: #1a1a1a;
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .banner span { opacity: 0.7; }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 48px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 100;
+  }
+  .nav-logo { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { color: #000; text-decoration: none; font-size: 14px; font-weight: 500; }
+  .nav-links a:hover { opacity: 0.6; }
+  .nav-cta {
+    background: #000 !important; color: #fff !important;
+    padding: 10px 24px !important; border-radius: 28px;
+    font-size: 14px !important; font-weight: 600 !important;
+  }
+
+  .hero {
+    padding: 120px 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 72px; font-weight: 900; line-height: 1.05;
+    letter-spacing: -0.03em; margin-bottom: 24px;
+  }
+  .hero p {
+    font-size: 20px; max-width: 640px; margin: 0 auto 40px; line-height: 1.5;
+  }
+
+  .numbers {
+    background: #F0EBE4;
+    padding: 64px 48px;
+  }
+  .numbers-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 48px; text-align: center;
+  }
+  .number-item h2 {
+    font-size: 48px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1;
+  }
+  .number-item p { font-size: 14px; font-weight: 500; margin-top: 8px; line-height: 1.4; }
+  .number-item .sub { font-size: 12px; color: #666; margin-top: 4px; }
+
+  .section {
+    max-width: 1200px; margin: 0 auto; padding: 96px 48px;
+  }
+  .section-header { margin-bottom: 56px; }
+  .section-header h2 {
+    font-size: 48px; font-weight: 900; letter-spacing: -0.03em;
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-header p { font-size: 18px; max-width: 640px; line-height: 1.5; }
+
+  .warm { background: #F0EBE4; }
+  .warm .section { padding: 96px 48px; }
+
+  /* Diagnostic */
+  .diag-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  }
+  .diag-card {
+    padding: 40px; border-bottom: 1px solid #e0e0e0;
+  }
+  .diag-card:nth-child(odd) { border-right: 1px solid #e0e0e0; }
+  .diag-card:nth-child(1), .diag-card:nth-child(2) { border-top: 1px solid #e0e0e0; }
+  .diag-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: #999; margin-bottom: 12px;
+  }
+  .diag-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .diag-card p { font-size: 15px; line-height: 1.6; color: #333; }
+  .diag-card .metric {
+    font-size: 36px; font-weight: 900; letter-spacing: -0.03em;
+    margin-bottom: 4px; line-height: 1.1;
+  }
+  .diag-card .vs { font-size: 14px; color: #999; font-weight: 500; }
+
+  /* Pillars */
+  .pillar-item {
+    padding: 48px 0; border-bottom: 1px solid #e0e0e0;
+  }
+  .pillar-item:first-child { border-top: 1px solid #e0e0e0; }
+  .pillar-header {
+    display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px;
+  }
+  .pillar-num {
+    font-size: 48px; font-weight: 900; color: #e0e0e0; letter-spacing: -0.03em;
+    min-width: 80px;
+  }
+  .pillar-title { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .pillar-subtitle {
+    font-size: 14px; font-weight: 600; color: #666; margin-bottom: 20px;
+    padding-left: 100px;
+  }
+  .pillar-body { padding-left: 100px; }
+  .pillar-text { font-size: 15px; line-height: 1.7; color: #333; margin-bottom: 16px; max-width: 800px; }
+  .pillar-metrics {
+    display: flex; gap: 48px; margin-top: 24px; flex-wrap: wrap;
+  }
+  .pillar-metric-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: #666; margin-bottom: 4px;
+  }
+  .pillar-metric-value { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+
+  /* Initiatives */
+  .init-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px;
+  }
+  .init-card {
+    padding: 32px; border: 1px solid #e0e0e0;
+  }
+  .init-card .init-priority {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 12px;
+  }
+  .init-card .init-priority.p1 { color: #000; }
+  .init-card .init-priority.p2 { color: #666; }
+  .init-card .init-priority.p3 { color: #999; }
+  .init-card h4 { font-size: 18px; font-weight: 800; margin-bottom: 12px; line-height: 1.3; }
+  .init-card p { font-size: 14px; line-height: 1.6; color: #333; margin-bottom: 12px; }
+  .init-card .init-impact {
+    font-size: 13px; padding: 12px; background: #F0EBE4;
+  }
+  .init-card .init-impact strong {
+    font-weight: 700; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.05em; display: block; margin-bottom: 4px;
+  }
+
+  /* Timeline */
+  .timeline-phase {
+    display: flex; border-bottom: 1px solid #e0e0e0; padding: 40px 0;
+  }
+  .timeline-phase:first-child { border-top: 1px solid #e0e0e0; }
+  .timeline-left {
+    min-width: 200px; padding-right: 40px;
+  }
+  .timeline-period {
+    font-size: 13px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.06em; color: #999; margin-bottom: 8px;
+  }
+  .timeline-name { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+  .timeline-right { flex: 1; }
+  .timeline-item {
+    font-size: 15px; line-height: 1.7; color: #333; margin-bottom: 8px;
+    padding-left: 20px; position: relative;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: 0; top: 10px;
+    width: 6px; height: 6px; background: #000; border-radius: 50%;
+  }
+  .timeline-target {
+    margin-top: 16px; font-size: 14px; font-weight: 700;
+    padding: 8px 16px; background: #F0EBE4; display: inline-block;
+  }
+
+  /* Risks */
+  .risk-item {
+    display: flex; padding: 24px 0; border-bottom: 1px solid #eee; gap: 16px; align-items: flex-start;
+  }
+  .risk-severity {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; min-width: 100px; padding-top: 3px;
+  }
+  .risk-severity.high { color: #c00; }
+  .risk-severity.medium { color: #996600; }
+  .risk-label { font-size: 15px; font-weight: 600; flex: 1; }
+  .risk-mitigation { font-size: 13px; color: #666; max-width: 400px; text-align: right; }
+
+  /* Financial */
+  .fin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .fin-table th {
+    text-align: left; padding: 14px 16px; font-weight: 700;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+    border-bottom: 2px solid #000;
+  }
+  .fin-table td { padding: 14px 16px; border-bottom: 1px solid #eee; }
+  .fin-table tr:hover td { background: #fafafa; }
+  .fin-table .val { font-weight: 700; }
+  .fin-table .highlight td { background: #F0EBE4; font-weight: 700; }
+
+  footer {
+    border-top: 1px solid #e0e0e0; padding: 48px;
+    text-align: center; font-size: 13px; color: #999;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 40px; }
+    .numbers-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .number-item h2 { font-size: 32px; }
+    .section-header h2 { font-size: 32px; }
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .section, .warm .section { padding: 64px 24px; }
+    .hero { padding: 80px 24px 48px; }
+    .diag-grid { grid-template-columns: 1fr; }
+    .diag-card { border-right: none !important; }
+    .init-grid { grid-template-columns: 1fr; }
+    .pillar-body, .pillar-subtitle { padding-left: 0; }
+    .pillar-header { flex-direction: column; gap: 8px; }
+    .pillar-num { font-size: 32px; min-width: auto; }
+    .timeline-phase { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <span>Sputnik8 &mdash; Growth Strategy x3 &mdash; Based on 5D Market Research</span>
+</div>
+
+<nav>
+  <div class="nav-logo">Sputnik8 x3</div>
+  <div class="nav-links">
+    <a href="#diagnostic">Diagnostic</a>
+    <a href="#pillars">Pillars</a>
+    <a href="#initiatives">Initiatives</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#financials">Financials</a>
+    <a href="#risks" class="nav-cta">Risks</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>Sputnik8<br>Стратегия x3</h1>
+  <p>Как вырасти с ~450 млн до 1,35 млрд руб. оборота за 2,5 года. Стратегия основана на данных 5D-исследования рынка экскурсий 2024&ndash;2026.</p>
+</div>
+
+<!-- Key Numbers: AS-IS → TO-BE -->
+<div class="numbers">
+  <div class="numbers-grid">
+    <div class="number-item">
+      <h2>~450 млн</h2>
+      <p>Оборот сейчас (2025)</p>
+      <div class="sub">Непублично, оценка</div>
+    </div>
+    <div class="number-item">
+      <h2>1,35 млрд</h2>
+      <p>Целевой оборот (2028)</p>
+      <div class="sub">x3 за 2,5 года</div>
+    </div>
+    <div class="number-item">
+      <h2>19 700</h2>
+      <p>Экскурсий сейчас</p>
+      <div class="sub">vs 22 000 у Tripster</div>
+    </div>
+    <div class="number-item">
+      <h2>~1 млн</h2>
+      <p>Пользователей/год</p>
+      <div class="sub">vs 2,2 млн у Tripster</div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAGNOSTIC -->
+<div class="section" id="diagnostic">
+  <div class="section-header">
+    <h2>Диагностика</h2>
+    <p>Честная оценка текущей позиции. Без этого стратегия &mdash; самообман</p>
+  </div>
+  <div class="diag-grid">
+    <div class="diag-card">
+      <div class="diag-label">Главная проблема</div>
+      <h3>Разрыв с лидером растёт</h3>
+      <p>Tripster вырос с 980K до 2,2M клиентов за 2 года (x2,2). Sputnik8 не раскрывает данных &mdash; это сигнал. Если не действовать, через 2 года разрыв станет непреодолимым.</p>
+    </div>
+    <div class="diag-card">
+      <div class="diag-label">Репутационный удар</div>
+      <h3>Основатель осуждён на 5,5 лет</h3>
+      <p>Апрель 2025. Это PR-катастрофа и угроза для B2B-партнёрств. Требует немедленного дистанцирования и ребрендинга управления. Новая команда &mdash; новая история.</p>
+    </div>
+    <div class="diag-card">
+      <div class="diag-label">Ценовое преимущество</div>
+      <div class="metric">-10&ndash;20%</div>
+      <div class="vs">Групповые дешевле Tripster</div>
+      <p style="margin-top:12px">Это реальное конкурентное преимущество. Но наценка до 50% для гидов &mdash; токсичная модель, которая убивает предложение. Нужен разворот.</p>
+    </div>
+    <div class="diag-card">
+      <div class="diag-label">Рыночное окно</div>
+      <div class="metric">18 мес.</div>
+      <div class="vs">До входа корпораций</div>
+      <p style="margin-top:12px">МТС Travel (+50%/мес), Яндекс (34,5% отелей), Smartway/1С &mdash; все присматриваются к экскурсиям. Окно закроется через 12&ndash;18 месяцев. Действовать нужно сейчас.</p>
+    </div>
+    <div class="diag-card">
+      <div class="diag-label">Сильная сторона</div>
+      <h3>Группы &mdash; недооценённый актив</h3>
+      <p>Tripster фокусируется на индивидуальных. Sputnik8 исторически силён в групповых экскурсиях. Это уникальная позиция, которую нужно не терять, а монетизировать иначе.</p>
+    </div>
+    <div class="diag-card">
+      <div class="diag-label">Скрытый потенциал</div>
+      <h3>840 городов &mdash; больше покрытие</h3>
+      <p>У Tripster 965 городов, но большинство &mdash; за рубежом. Во внутреннем рынке покрытие Sputnik8 может быть конкурентным. Нужен аудит и фокус на малые города.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 5 STRATEGIC PILLARS -->
+<div class="warm" id="pillars">
+  <div class="section">
+    <div class="section-header">
+      <h2>5 стратегических столпов</h2>
+      <p>Каждый столп &mdash; источник кратного роста. Вместе они дают x3</p>
+    </div>
+
+    <div class="pillar-item">
+      <div class="pillar-header">
+        <span class="pillar-num">01</span>
+        <span class="pillar-title">Перезапуск: новая команда, новые условия</span>
+      </div>
+      <div class="pillar-subtitle">Рост оборота: +40% от базы за счёт возврата и привлечения гидов</div>
+      <div class="pillar-body">
+        <p class="pillar-text"><strong>Ситуация:</strong> Наценка до 50% отталкивает гидов. Репутационный ущерб после дела основателя. Правила меняются ежемесячно &mdash; гиды уходят на Tripster или работают напрямую.</p>
+        <p class="pillar-text"><strong>Решение:</strong> Полный ребрендинг управления. Публичное назначение нового CEO с отраслевым авторитетом. Радикальное снижение наценки с 50% до 20&ndash;25% (конкурентно с Tripster). Фиксация правил минимум на 12 месяцев. Программа &laquo;Возвращение&raquo; &mdash; re-onboarding ушедших гидов с бонусами первые 3 месяца.</p>
+        <p class="pillar-text"><strong>Ключевой принцип:</strong> Гид &mdash; не поставщик, а партнёр. Если гиды счастливы, предложение растёт органически.</p>
+        <div class="pillar-metrics">
+          <div><div class="pillar-metric-label">Наценка</div><div class="pillar-metric-value">50% &rarr; 20&ndash;25%</div></div>
+          <div><div class="pillar-metric-label">Целевые гиды</div><div class="pillar-metric-value">800 &rarr; 3 000</div></div>
+          <div><div class="pillar-metric-label">Экскурсии</div><div class="pillar-metric-value">19 700 &rarr; 35 000</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-item">
+      <div class="pillar-header">
+        <span class="pillar-num">02</span>
+        <span class="pillar-title">Аттестованный маркетплейс</span>
+      </div>
+      <div class="pillar-subtitle">Рост оборота: +30% за счёт доверия и инбаунда</div>
+      <div class="pillar-body">
+        <p class="pillar-text"><strong>Ситуация:</strong> 11 100 аттестованных гидов на всю Россию. Массовый уход в тень. Ни одна платформа не сделала аттестацию конкурентным преимуществом.</p>
+        <p class="pillar-text"><strong>Решение:</strong> Стать первой платформой, где <strong>100% гидов верифицированы по реестру Минэкономразвития</strong>. Бейдж &laquo;Аттестован&raquo; на каждой карточке. Партнёрство с региональными центрами аттестации. Бесплатный сервис подготовки к аттестации для гидов, которые придут на платформу. Интеграция API реестра для автоматической проверки.</p>
+        <p class="pillar-text"><strong>Почему это x-фактор:</strong> Корпоративные клиенты, госструктуры, школьные группы &mdash; им нужна гарантия легальности. Tripster этого не делает. RUSSPASS делает, но неповоротливо. Sputnik8 может стать &laquo;белой&raquo; альтернативой.</p>
+        <div class="pillar-metrics">
+          <div><div class="pillar-metric-label">Верификация</div><div class="pillar-metric-value">100% гидов</div></div>
+          <div><div class="pillar-metric-label">Подготовка</div><div class="pillar-metric-value">500 гидов/год</div></div>
+          <div><div class="pillar-metric-label">B2B-контракты</div><div class="pillar-metric-value">50+ в год 1</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-item">
+      <div class="pillar-header">
+        <span class="pillar-num">03</span>
+        <span class="pillar-title">Въездной туризм: мультиязычность</span>
+      </div>
+      <div class="pillar-subtitle">Рост оборота: +50% &mdash; новый рынок, почти нулевая конкуренция</div>
+      <div class="pillar-body">
+        <p class="pillar-text"><strong>Ситуация:</strong> Въездной поток +37% в начале 2026. 5 млн иностранцев в год, Россия &mdash; 6-е место UNWTO. Но 49% называют языковой барьер главной проблемой. После ухода Booking, GetYourGuide, Viator &mdash; вакуум. Ни одна российская платформа не закрыла нишу.</p>
+        <p class="pillar-text"><strong>Решение:</strong> Полноценная мультиязычная версия: EN, ZH, AR, HI, FA. AI-перевод описаний экскурсий. Интеграция WeChat Pay, Alipay, UnionPay. Партнёрство с инбаунд-операторами. SEO на целевых языках. Листинг на китайских агрегаторах (Ctrip, Fliggy).</p>
+        <p class="pillar-text"><strong>Почему это x-фактор:</strong> Средний чек иностранца в 3x выше внутреннего. Китайские туристы +54% запросов. Вьетнамские +83%. Индийские &mdash; быстрорастущий сегмент. Рынок огромный и пустой.</p>
+        <div class="pillar-metrics">
+          <div><div class="pillar-metric-label">Языки</div><div class="pillar-metric-value">EN, ZH, AR, HI, FA</div></div>
+          <div><div class="pillar-metric-label">Целевой рынок</div><div class="pillar-metric-value">5 млн туристов</div></div>
+          <div><div class="pillar-metric-label">Ср. чек инбаунд</div><div class="pillar-metric-value">x3 vs внутр.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-item">
+      <div class="pillar-header">
+        <span class="pillar-num">04</span>
+        <span class="pillar-title">AI-персонализация и новые форматы</span>
+      </div>
+      <div class="pillar-subtitle">Рост оборота: +35% за счёт конверсии и новых сегментов</div>
+      <div class="pillar-body">
+        <p class="pillar-text"><strong>Ситуация:</strong> Только 10% россиян используют ИИ для поездок, но трафик +25% и 41% зумеров доверяют ИИ больше друзей. Классический сити-тур умирает (спрос &minus;20%). Туристы хотят &laquo;просто гулять&raquo; с 1&ndash;2 экскурсиями максимум. Slow travel +330%.</p>
+        <p class="pillar-text"><strong>Решение:</strong> AI-консьерж &laquo;Спутник&raquo; &mdash; чат-бот, который подбирает экскурсии по интересам, бюджету, дате, локации. Микроэкскурсии 1&ndash;2 часа (ответ на рост цен). Self-guided аудиоэкскурсии (масштабируемый продукт без гида). Промышленные экскурсии (2,2 млн рынок без B2C-продукта). Астротуризм и цифровой детокс &mdash; трендовые форматы.</p>
+        <p class="pillar-text"><strong>Конверсия:</strong> Персонализация увеличивает конверсию в бронирование на 20&ndash;40% (бенчмарк travel-индустрии).</p>
+        <div class="pillar-metrics">
+          <div><div class="pillar-metric-label">AI-консьерж</div><div class="pillar-metric-value">Q3 2026</div></div>
+          <div><div class="pillar-metric-label">Микроэкскурсии</div><div class="pillar-metric-value">5 000+ SKU</div></div>
+          <div><div class="pillar-metric-label">Конверсия</div><div class="pillar-metric-value">+30%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-item">
+      <div class="pillar-header">
+        <span class="pillar-num">05</span>
+        <span class="pillar-title">B2B + автотуризм: каналы дистрибуции</span>
+      </div>
+      <div class="pillar-subtitle">Рост оборота: +45% за счёт новых каналов продаж</div>
+      <div class="pillar-body">
+        <p class="pillar-text"><strong>Ситуация:</strong> 32 млн автопоездок (43% всех) &mdash; нет платформы экскурсий &laquo;по пути&raquo;. Корпоративный/MICE сегмент растёт +10&ndash;15%. Т-Банк даёт 5% кешбэк на экскурсии. Яндекс Путешествия ищут контент.</p>
+        <p class="pillar-text"><strong>Решение:</strong> API для интеграции с навигаторами (Яндекс.Навигатор, 2ГИС) &mdash; экскурсии &laquo;рядом&raquo; и &laquo;по пути&raquo;. White-label B2B: корпоративный портал для HR (тимбилдинг, MICE). Партнёрство с банками (Т-Путешествия, СберПутешествия) &mdash; эксклюзивные кешбэки. Партнёрство с отелями &mdash; виджет бронирования в lobby-экранах и на сайтах отелей.</p>
+        <p class="pillar-text"><strong>Экономика:</strong> B2B-каналы дают стабильный повторный трафик без затрат на привлечение. CAC в 3&ndash;5x ниже, чем SEO/контекст.</p>
+        <div class="pillar-metrics">
+          <div><div class="pillar-metric-label">API-партнёры</div><div class="pillar-metric-value">10+ к Q2 2027</div></div>
+          <div><div class="pillar-metric-label">B2B корпоратив</div><div class="pillar-metric-value">200+ компаний</div></div>
+          <div><div class="pillar-metric-label">Доля B2B</div><div class="pillar-metric-value">25% оборота</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TACTICAL INITIATIVES -->
+<div class="section" id="initiatives">
+  <div class="section-header">
+    <h2>Тактические инициативы</h2>
+    <p>12 конкретных действий с приоритетами и ожидаемым эффектом</p>
+  </div>
+  <div class="init-grid">
+    <div class="init-card">
+      <div class="init-priority p1">P1 &bull; Q2 2026</div>
+      <h4>Снижение наценки до 20&ndash;25%</h4>
+      <p>Радикальный разворот unit-экономики. Меньше маржа с экскурсии &mdash; больше гидов, больше предложений, больше оборот. Volume play.</p>
+      <div class="init-impact"><strong>Эффект</strong>Приток 500+ новых гидов за 6 мес. Рост каталога на 40%</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p1">P1 &bull; Q2 2026</div>
+      <h4>Новый CEO + PR-перезапуск</h4>
+      <p>Публичное назначение нового руководителя с отраслевым весом. Интервью Forbes/РБК. Серия материалов &laquo;Новый Sputnik8&raquo;.</p>
+      <div class="init-impact"><strong>Эффект</strong>Нейтрализация репутационного удара. Сигнал рынку о серьёзности намерений</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p1">P1 &bull; Q3 2026</div>
+      <h4>Верификация по реестру гидов</h4>
+      <p>Интеграция с реестром Минэкономразвития. Бейдж &laquo;Аттестован&raquo;. Маркетинг: &laquo;Единственная платформа с 100% проверенными гидами&raquo;.</p>
+      <div class="init-impact"><strong>Эффект</strong>Корпоративные и госзаказы. Доверие потребителей. Регуляторный моат</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p1">P1 &bull; Q3 2026</div>
+      <h4>Мультиязычная версия (EN + ZH)</h4>
+      <p>Перевод платформы и ТОП-2000 экскурсий. AI-перевод остальных. WeChat Pay + Alipay. SEO на английском и китайском.</p>
+      <div class="init-impact"><strong>Эффект</strong>Захват вакуума после ухода GetYourGuide/Viator. Средний чек x3</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p2">P2 &bull; Q4 2026</div>
+      <h4>AI-консьерж &laquo;Спутник&raquo;</h4>
+      <p>Чат-бот подбора экскурсий. &laquo;Я в Казани на 2 дня с ребёнком, бюджет 5000&raquo; &rarr; персональная подборка с бронированием.</p>
+      <div class="init-impact"><strong>Эффект</strong>Конверсия +30%. Снижение нагрузки на саппорт. PR-история</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p2">P2 &bull; Q4 2026</div>
+      <h4>Микроэкскурсии 1&ndash;2 часа</h4>
+      <p>Новый формат: короткие, дешёвые (500&ndash;1500 руб.), импульсная покупка. Ответ на рост цен и тренд slow travel. &laquo;Экскурсия за обеденный перерыв&raquo;.</p>
+      <div class="init-impact"><strong>Эффект</strong>Новая аудитория, которая не покупает стандартные туры. +5 000 SKU</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p2">P2 &bull; Q1 2027</div>
+      <h4>Гарантия оплаты и эскроу</h4>
+      <p>Гид получает оплату даже при неявке клиента. Клиент получает авто-возврат при отмене гидом. Эскроу через банк-партнёр.</p>
+      <div class="init-impact"><strong>Эффект</strong>Ключевое отличие от Tripster. Лояльность гидов и клиентов</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p2">P2 &bull; Q1 2027</div>
+      <h4>API для автотуризма</h4>
+      <p>Виджет &laquo;Экскурсии рядом&raquo; для навигаторов и travel-приложений. 32 млн автопоездок &mdash; показ экскурсий &laquo;по пути&raquo; и &laquo;в радиусе 50 км&raquo;.</p>
+      <div class="init-impact"><strong>Эффект</strong>Канал с минимальным CAC. 500K+ показов/мес через партнёров</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p2">P2 &bull; Q1 2027</div>
+      <h4>Корпоративный портал (B2B)</h4>
+      <p>White-label для HR: тимбилдинг, корпоративные экскурсии, MICE. Договор, счёт, закрывающие документы &mdash; в один клик.</p>
+      <div class="init-impact"><strong>Эффект</strong>Стабильный повторный revenue. Средний чек B2B в 5&ndash;10x выше B2C</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p3">P3 &bull; Q2 2027</div>
+      <h4>Self-guided аудиоэкскурсии</h4>
+      <p>Масштабируемый продукт без гида. Маржинальность 80%+. Покрытие малых городов без найма гидов. Партнёрство с WeGoTrip или собственная разработка.</p>
+      <div class="init-impact"><strong>Эффект</strong>Покрытие 500+ городов. Маржинальный revenue stream</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p3">P3 &bull; Q2 2027</div>
+      <h4>Промышленные экскурсии</h4>
+      <p>2,2 млн посетителей, рост x2,7. Системного продукта нет. Партнёрство с ТПП РФ. Онлайн-бронирование на заводы, фермы, виноградники.</p>
+      <div class="init-impact"><strong>Эффект</strong>Уникальная ниша. Первый агрегатор промтуризма. PR-история</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p3">P3 &bull; Q3 2027</div>
+      <h4>Арабский, хинди, фарси</h4>
+      <p>Вторая волна мультиязычности. Иран, Индия, Ближний Восток &mdash; быстрорастущие рынки въездного туризма. Интеграция локальных платёжных систем.</p>
+      <div class="init-impact"><strong>Эффект</strong>Расширение TAM въездного на 40%. Опережение конкурентов</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="warm" id="roadmap">
+  <div class="section">
+    <div class="section-header">
+      <h2>Roadmap</h2>
+      <p>3 фазы от перезапуска до лидерства. 30 месяцев до x3</p>
+    </div>
+
+    <div class="timeline-phase">
+      <div class="timeline-left">
+        <div class="timeline-period">Фаза 1</div>
+        <div class="timeline-name">Перезапуск</div>
+        <div style="font-size:13px;color:#666;margin-top:4px">Q2&ndash;Q4 2026</div>
+      </div>
+      <div class="timeline-right">
+        <div class="timeline-item">Назначение нового CEO, PR-кампания &laquo;Новый Sputnik8&raquo;</div>
+        <div class="timeline-item">Снижение наценки 50% &rarr; 20&ndash;25%. Фиксация правил на 12 мес.</div>
+        <div class="timeline-item">Программа &laquo;Возвращение&raquo; &mdash; re-onboarding ушедших гидов</div>
+        <div class="timeline-item">Верификация гидов по реестру Минэкономразвития</div>
+        <div class="timeline-item">Запуск EN + ZH версий, интеграция WeChat Pay / Alipay</div>
+        <div class="timeline-item">MVP AI-консьержа &laquo;Спутник&raquo;</div>
+        <div class="timeline-target">Цель: 630 млн оборота (+40%)</div>
+      </div>
+    </div>
+
+    <div class="timeline-phase">
+      <div class="timeline-left">
+        <div class="timeline-period">Фаза 2</div>
+        <div class="timeline-name">Масштаб</div>
+        <div style="font-size:13px;color:#666;margin-top:4px">Q1&ndash;Q3 2027</div>
+      </div>
+      <div class="timeline-right">
+        <div class="timeline-item">Микроэкскурсии: запуск 5 000 SKU по 500&ndash;1500 руб.</div>
+        <div class="timeline-item">Эскроу-система и гарантия оплаты гидам</div>
+        <div class="timeline-item">API для навигаторов и travel-приложений</div>
+        <div class="timeline-item">Корпоративный B2B-портал, 100+ компаний</div>
+        <div class="timeline-item">Self-guided аудиоэкскурсии: 500+ городов</div>
+        <div class="timeline-item">Промышленные экскурсии: партнёрство с ТПП РФ</div>
+        <div class="timeline-target">Цель: 950 млн оборота (x2,1 от базы)</div>
+      </div>
+    </div>
+
+    <div class="timeline-phase">
+      <div class="timeline-left">
+        <div class="timeline-period">Фаза 3</div>
+        <div class="timeline-name">Лидерство</div>
+        <div style="font-size:13px;color:#666;margin-top:4px">Q4 2027 &ndash; Q4 2028</div>
+      </div>
+      <div class="timeline-right">
+        <div class="timeline-item">3-я волна мультиязычности: AR, HI, FA</div>
+        <div class="timeline-item">200+ B2B-контрактов. 25% оборота из корпоративного канала</div>
+        <div class="timeline-item">AI-персонализация: рекомендации, dynamic pricing, upsell</div>
+        <div class="timeline-item">Инклюзивные экскурсии: 11 млн потенциальных клиентов</div>
+        <div class="timeline-item">Рассмотрение привлечения стратегического инвестора / M&A</div>
+        <div class="timeline-target">Цель: 1,35 млрд оборота (x3 от базы)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINANCIAL MODEL -->
+<div class="section" id="financials">
+  <div class="section-header">
+    <h2>Финансовая модель</h2>
+    <p>Декомпозиция x3: откуда приходят деньги</p>
+  </div>
+  <table class="fin-table">
+    <thead>
+      <tr>
+        <th>Источник роста</th>
+        <th>Механизм</th>
+        <th>Вклад в оборот</th>
+        <th>% от целевого</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Органический рост базы</td><td>Больше гидов (x3,7), ниже наценка, больше предложений</td><td class="val">+180 млн</td><td>13%</td></tr>
+      <tr><td>Въездной туризм (EN, ZH)</td><td>Новый рынок, ср. чек x3, вакуум после ухода международных</td><td class="val">+225 млн</td><td>17%</td></tr>
+      <tr><td>AI-персонализация + конверсия</td><td>Рост CR на 30%, upsell, динамическое ценообразование</td><td class="val">+135 млн</td><td>10%</td></tr>
+      <tr><td>Микроэкскурсии</td><td>Новый формат, новая аудитория, импульсные покупки</td><td class="val">+110 млн</td><td>8%</td></tr>
+      <tr><td>B2B / корпоративный</td><td>White-label, MICE, тимбилдинг, ср. чек x5&ndash;10</td><td class="val">+160 млн</td><td>12%</td></tr>
+      <tr><td>API-партнёрства (автотуризм)</td><td>Навигаторы, отели, банки. Low CAC, high volume</td><td class="val">+90 млн</td><td>7%</td></tr>
+      <tr><td>Self-guided / аудио</td><td>Масштабируемый, маржа 80%+, малые города</td><td class="val">+50 млн</td><td>4%</td></tr>
+      <tr class="highlight"><td><strong>Итого прирост</strong></td><td></td><td class="val">+900 млн</td><td>67%</td></tr>
+      <tr class="highlight"><td><strong>Итого оборот 2028</strong></td><td></td><td class="val">1,35 млрд</td><td>100%</td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:48px">
+    <h3 style="font-size:22px;font-weight:800;margin-bottom:24px">Unit-экономика: до и после</h3>
+    <table class="fin-table">
+      <thead>
+        <tr>
+          <th>Метрика</th>
+          <th>Сейчас (2025)</th>
+          <th>Цель (2028)</th>
+          <th>Изменение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Оборот (GMV)</td><td class="val">~450 млн</td><td class="val">1 350 млн</td><td class="val">x3,0</td></tr>
+        <tr><td>Наценка / take rate</td><td class="val">~50%</td><td class="val">~22%</td><td class="val">&minus;28 п.п.</td></tr>
+        <tr><td>Выручка (revenue)</td><td class="val">~225 млн</td><td class="val">~297 млн</td><td class="val">+32%</td></tr>
+        <tr><td>Кол-во гидов</td><td class="val">800</td><td class="val">3 000</td><td class="val">x3,7</td></tr>
+        <tr><td>Кол-во бронирований</td><td class="val">~200K</td><td class="val">~700K</td><td class="val">x3,5</td></tr>
+        <tr><td>Средний чек</td><td class="val">~2 250</td><td class="val">~1 930</td><td class="val">&minus;14%</td></tr>
+        <tr><td>Доля B2B</td><td class="val">~5%</td><td class="val">~25%</td><td class="val">+20 п.п.</td></tr>
+        <tr><td>Доля инбаунд</td><td class="val">~3%</td><td class="val">~20%</td><td class="val">+17 п.п.</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:#666;margin-top:16px;line-height:1.6"><strong>Важно:</strong> Снижение take rate с 50% до 22% означает, что выручка (revenue) растёт медленнее оборота: x1,3 вместо x3. Но это сознательный trade-off: здоровая экономика привлекает гидов, а оборот x3 создаёт стоимость бизнеса для инвестора/покупателя. При привлечении инвестора оценка будет по GMV, а не по revenue.</p>
+  </div>
+</div>
+
+<!-- RISKS -->
+<div class="warm" id="risks">
+  <div class="section">
+    <div class="section-header">
+      <h2>Риски и митигация</h2>
+      <p>Что может пойти не так и как к этому подготовиться</p>
+    </div>
+    <div class="risk-item"><span class="risk-severity high">Высокий</span><span class="risk-label">Корпорации (МТС, Яндекс) заходят в экскурсии раньше</span><span class="risk-mitigation">Ускорить Фазу 1. Стать M&A-целью, а не жертвой. Наращивать supply (гидов) &mdash; его сложнее скопировать</span></div>
+    <div class="risk-item"><span class="risk-severity high">Высокий</span><span class="risk-label">Снижение наценки не компенсируется объёмом</span><span class="risk-mitigation">Пилот в 3 городах перед полным rollout. Мониторинг unit-экономики помесячно. Точка безубыточности &mdash; 6 мес.</span></div>
+    <div class="risk-item"><span class="risk-severity high">Высокий</span><span class="risk-label">Гиды не вернутся после репутационного удара</span><span class="risk-mitigation">Бонусы первые 3 мес. Персональный re-onboarding. Публичные гарантии стабильности правил</span></div>
+    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">Падение внутреннего туризма продолжается</span><span class="risk-mitigation">Диверсификация: инбаунд (столп 03) + зарубежные экскурсии. Не зависеть от одного рынка</span></div>
+    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">RUSSPASS заберёт аттестованных гидов</span><span class="risk-mitigation">Предложить лучшие условия (комиссия, оплата, удобство). RUSSPASS бюрократичен &mdash; это наш шанс</span></div>
+    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">Рубль укрепляется &mdash; инбаунд становится дорогим</span><span class="risk-mitigation">Гибкое ценообразование в валюте. Фокус на value-for-money, а не на дешевизну</span></div>
+    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">AI-решение не даёт прироста конверсии</span><span class="risk-mitigation">MVP за 2 мес., A/B-тест на 10% трафика. Не инвестировать в масштаб до подтверждения ROI</span></div>
+  </div>
+</div>
+
+<!-- One thing -->
+<div class="section">
+  <div class="section-header">
+    <h2>Одно решение,<br>которое определит всё</h2>
+  </div>
+  <p style="font-size:20px;line-height:1.7;max-width:800px;margin-bottom:32px">Снижение наценки с 50% до 20&ndash;25% &mdash; это не просто ценовое решение. Это заявление о намерениях. Это сигнал гидам: &laquo;Мы изменились&raquo;. Это единственный способ запустить маховик: <strong>больше гидов &rarr; больше предложений &rarr; больше клиентов &rarr; ещё больше гидов</strong>.</p>
+  <p style="font-size:20px;line-height:1.7;max-width:800px;margin-bottom:32px">Tripster берёт 20&ndash;30%. Sputnik8 берёт до 50%. Пока этот разрыв существует, все остальные инициативы &mdash; косметика.</p>
+  <p style="font-size:20px;line-height:1.7;max-width:800px;font-weight:700">Начните с этого. Остальное приложится.</p>
+</div>
+
+<footer>
+  <p>Sputnik8 Growth Strategy &mdash; \u0410\u043F\u0440\u0435\u043B\u044C 2026 &mdash; Based on 5D Market Research</p>
+</footer>
+
+</body>
+</html>
