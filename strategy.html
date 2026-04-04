@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sputnik8 — Стратегия роста x3</title>
+<title>Sputnik8 — Стратегия роста x3 (v2, верифицированная)</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
@@ -60,6 +60,15 @@
   .hero p {
     font-size: 20px; max-width: 640px; margin: 0 auto 40px; line-height: 1.5;
   }
+  .hero .version-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: #F0EBE4;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 32px;
+  }
 
   .numbers {
     background: #F0EBE4;
@@ -88,6 +97,22 @@
 
   .warm { background: #F0EBE4; }
   .warm .section { padding: 96px 48px; }
+
+  /* Fact-check banner */
+  .factcheck {
+    background: #e8f5e9;
+    border-left: 4px solid #2e7d32;
+    padding: 16px 24px;
+    margin-bottom: 56px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .factcheck strong { color: #2e7d32; }
+  .factcheck.warning {
+    background: #fff3e0;
+    border-left-color: #e65100;
+  }
+  .factcheck.warning strong { color: #e65100; }
 
   /* Diagnostic */
   .diag-grid {
@@ -214,6 +239,12 @@
   .fin-table .val { font-weight: 700; }
   .fin-table .highlight td { background: #F0EBE4; font-weight: 700; }
 
+  .correction {
+    font-size: 12px; color: #c00; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
   footer {
     border-top: 1px solid #e0e0e0; padding: 48px;
     text-align: center; font-size: 13px; color: #999;
@@ -241,7 +272,7 @@
 <body>
 
 <div class="banner">
-  <span>Sputnik8 &mdash; Growth Strategy x3 &mdash; Based on 5D Market Research</span>
+  <span>Sputnik8 &mdash; Growth Strategy x3 &mdash; v2 &mdash; Verified &amp; Challenged</span>
 </div>
 
 <nav>
@@ -258,8 +289,9 @@
 
 <!-- Hero -->
 <div class="hero">
+  <div class="version-badge">V2 &mdash; ВЕРИФИЦИРОВАННАЯ ВЕРСИЯ &mdash; АПРЕЛЬ 2026</div>
   <h1>Sputnik8<br>Стратегия x3</h1>
-  <p>Как вырасти с ~450 млн до 1,35 млрд руб. оборота за 2,5 года. Стратегия основана на данных 5D-исследования рынка экскурсий 2024&ndash;2026.</p>
+  <p>Как вырасти с ~450 млн до 1,35 млрд руб. оборота за 2,5 года. Стратегия основана на данных 5D-исследования рынка экскурсий 2024&ndash;2026 и прошла критический аудит допущений.</p>
 </div>
 
 <!-- Key Numbers: AS-IS → TO-BE -->
@@ -268,7 +300,7 @@
     <div class="number-item">
       <h2>~450 млн</h2>
       <p>Оборот сейчас (2025)</p>
-      <div class="sub">Непублично, оценка</div>
+      <div class="sub">Непублично, оценка. Не верифицировано</div>
     </div>
     <div class="number-item">
       <h2>1,35 млрд</h2>
@@ -276,15 +308,22 @@
       <div class="sub">x3 за 2,5 года</div>
     </div>
     <div class="number-item">
-      <h2>19 700</h2>
-      <p>Экскурсий сейчас</p>
-      <div class="sub">vs 22 000 у Tripster</div>
+      <h2>28 020</h2>
+      <p>Экскурсий на платформе</p>
+      <div class="sub">vs 22 000+ у Tripster</div>
     </div>
     <div class="number-item">
-      <h2>~1 млн</h2>
-      <p>Пользователей/год</p>
-      <div class="sub">vs 2,2 млн у Tripster</div>
+      <h2>24 378</h2>
+      <p>Зарегистрированных гидов</p>
+      <div class="sub">vs 6,5 млн пользователей у Tripster</div>
     </div>
+  </div>
+</div>
+
+<!-- FACT-CHECK NOTE -->
+<div class="section" style="padding-bottom:0">
+  <div class="factcheck warning">
+    <strong>Аудит допущений v1 &rarr; v2:</strong> Первая версия стратегии содержала ошибки в ключевых допущениях. Комиссия Sputnik8 = 24% (не 50%). Tripster = 6,5 млн пользователей (не 2,2 млн). МТС свернула Travel в декабре 2024. Стратегия переписана с учётом верифицированных данных. Источники: sputnik8.com/pages/komissiya-sputnik8, Google Play, Profi.Travel.
   </div>
 </div>
 
@@ -292,40 +331,40 @@
 <div class="section" id="diagnostic">
   <div class="section-header">
     <h2>Диагностика</h2>
-    <p>Честная оценка текущей позиции. Без этого стратегия &mdash; самообман</p>
+    <p>Честная оценка текущей позиции на основе верифицированных данных</p>
   </div>
   <div class="diag-grid">
     <div class="diag-card">
       <div class="diag-label">Главная проблема</div>
-      <h3>Разрыв с лидером растёт</h3>
-      <p>Tripster вырос с 980K до 2,2M клиентов за 2 года (x2,2). Sputnik8 не раскрывает данных &mdash; это сигнал. Если не действовать, через 2 года разрыв станет непреодолимым.</p>
+      <h3>Разрыв с лидером &mdash; x3&ndash;6 по аудитории</h3>
+      <p>Tripster: 6,5 млн пользователей, 22 000+ экскурсий, 700K+ отзывов, рейтинг 4,87. Sputnik8: 28 020 экскурсий (каталог больше!), но аудитория кратно меньше. Проблема не в предложении, а в спросе.</p>
     </div>
     <div class="diag-card">
       <div class="diag-label">Репутационный удар</div>
       <h3>Основатель осуждён на 5,5 лет</h3>
-      <p>Апрель 2025. Это PR-катастрофа и угроза для B2B-партнёрств. Требует немедленного дистанцирования и ребрендинга управления. Новая команда &mdash; новая история.</p>
+      <p>28 апреля 2025, ст. 238 УК. Гибель 8 человек на экскурсии в коллекторе Неглинки. Прецедент для всей отрасли агрегаторов. Мосгорсуд подтвердил приговор + запрет на администрирование сайтов 2,5 года.</p>
     </div>
     <div class="diag-card">
-      <div class="diag-label">Ценовое преимущество</div>
-      <div class="metric">-10&ndash;20%</div>
-      <div class="vs">Групповые дешевле Tripster</div>
-      <p style="margin-top:12px">Это реальное конкурентное преимущество. Но наценка до 50% для гидов &mdash; токсичная модель, которая убивает предложение. Нужен разворот.</p>
+      <div class="diag-label">Комиссия &mdash; на уровне рынка</div>
+      <div class="metric">24%</div>
+      <div class="vs">vs 20% у Tripster</div>
+      <p style="margin-top:12px">Разрыв всего 4 п.п. &mdash; не критичный. Проблема не в цене, а в нестабильности правил, PR-ущербе и слабом value proposition для гидов. Комиссия &mdash; не рычаг роста.</p>
     </div>
     <div class="diag-card">
       <div class="diag-label">Рыночное окно</div>
-      <div class="metric">18 мес.</div>
-      <div class="vs">До входа корпораций</div>
-      <p style="margin-top:12px">МТС Travel (+50%/мес), Яндекс (34,5% отелей), Smartway/1С &mdash; все присматриваются к экскурсиям. Окно закроется через 12&ndash;18 месяцев. Действовать нужно сейчас.</p>
+      <div class="metric">95%</div>
+      <div class="vs">Рынка &mdash; офлайн</div>
+      <p style="margin-top:12px">Онлайн-доля рынка экскурсий &mdash; всего 5% (~15,5 млрд из 311 млрд). В Европе &mdash; 25%. Главный конкурент &mdash; не Tripster, а офлайн. Кто оцифрует рынок первым, тот выиграет.</p>
     </div>
     <div class="diag-card">
       <div class="diag-label">Сильная сторона</div>
-      <h3>Группы &mdash; недооценённый актив</h3>
-      <p>Tripster фокусируется на индивидуальных. Sputnik8 исторически силён в групповых экскурсиях. Это уникальная позиция, которую нужно не терять, а монетизировать иначе.</p>
+      <h3>Каталог больше, чем у лидера</h3>
+      <p>28 020 экскурсий vs 22 000 у Tripster. 1 093 города, 110 стран. Предложение есть &mdash; не хватает спроса. Задача: не нарастить supply, а привести demand.</p>
     </div>
     <div class="diag-card">
-      <div class="diag-label">Скрытый потенциал</div>
-      <h3>840 городов &mdash; больше покрытие</h3>
-      <p>У Tripster 965 городов, но большинство &mdash; за рубежом. Во внутреннем рынке покрытие Sputnik8 может быть конкурентным. Нужен аудит и фокус на малые города.</p>
+      <div class="diag-label">Угрозы &mdash; переоценены</div>
+      <h3>Корпорации не спешат</h3>
+      <p>МТС свернула Travel (декабрь 2024): &laquo;нерационально тянуть&raquo;. Яндекс Афиша &mdash; 14 подборок в Москве, не агрегатор. Угроза реальна долгосрочно, но окно шире, чем казалось.</p>
     </div>
   </div>
 </div>
@@ -335,23 +374,24 @@
   <div class="section">
     <div class="section-header">
       <h2>5 стратегических столпов</h2>
-      <p>Каждый столп &mdash; источник кратного роста. Вместе они дают x3</p>
+      <p>Пересмотрены после аудита. Фокус сдвинут с supply на demand и доверие</p>
     </div>
 
     <div class="pillar-item">
       <div class="pillar-header">
         <span class="pillar-num">01</span>
-        <span class="pillar-title">Перезапуск: новая команда, новые условия</span>
+        <span class="pillar-title">Перезапуск: доверие и стабильность</span>
       </div>
-      <div class="pillar-subtitle">Рост оборота: +40% от базы за счёт возврата и привлечения гидов</div>
+      <div class="pillar-subtitle">Рост оборота: +40% от базы за счёт восстановления репутации и удержания гидов</div>
       <div class="pillar-body">
-        <p class="pillar-text"><strong>Ситуация:</strong> Наценка до 50% отталкивает гидов. Репутационный ущерб после дела основателя. Правила меняются ежемесячно &mdash; гиды уходят на Tripster или работают напрямую.</p>
-        <p class="pillar-text"><strong>Решение:</strong> Полный ребрендинг управления. Публичное назначение нового CEO с отраслевым авторитетом. Радикальное снижение наценки с 50% до 20&ndash;25% (конкурентно с Tripster). Фиксация правил минимум на 12 месяцев. Программа &laquo;Возвращение&raquo; &mdash; re-onboarding ушедших гидов с бонусами первые 3 месяца.</p>
-        <p class="pillar-text"><strong>Ключевой принцип:</strong> Гид &mdash; не поставщик, а партнёр. Если гиды счастливы, предложение растёт органически.</p>
+        <div class="correction">Исправлено в v2: комиссия 24%, не 50%. Проблема &mdash; не цена, а доверие</div>
+        <p class="pillar-text"><strong>Ситуация:</strong> Комиссия Sputnik8 (24%) уже рыночная &mdash; разрыв с Tripster (20%) всего 4 п.п. Но дело основателя (5,5 лет, ст. 238 УК) создало PR-катастрофу. Гиды уходят не из-за комиссии, а из-за репутационного риска и нестабильности правил платформы.</p>
+        <p class="pillar-text"><strong>Решение:</strong> Публичное назначение нового CEO с отраслевым авторитетом. Фиксация правил и комиссии минимум на 24 месяца &mdash; &laquo;Хартия стабильности&raquo;. Снижение комиссии с 24% до 20% (паритет с Tripster). Эскроу-система: гарантия оплаты гиду даже при неявке клиента. Программа &laquo;Возвращение&raquo; &mdash; re-onboarding ушедших гидов с бонусами первые 3 месяца. Страхование ответственности для всех экскурсий.</p>
+        <p class="pillar-text"><strong>Ключевой принцип:</strong> Конкурировать не ценой (комиссии уже сопоставимы), а надёжностью: стабильные правила, гарантия оплаты, страховка. То, чего Tripster не предлагает.</p>
         <div class="pillar-metrics">
-          <div><div class="pillar-metric-label">Наценка</div><div class="pillar-metric-value">50% &rarr; 20&ndash;25%</div></div>
-          <div><div class="pillar-metric-label">Целевые гиды</div><div class="pillar-metric-value">800 &rarr; 3 000</div></div>
-          <div><div class="pillar-metric-label">Экскурсии</div><div class="pillar-metric-value">19 700 &rarr; 35 000</div></div>
+          <div><div class="pillar-metric-label">Комиссия</div><div class="pillar-metric-value">24% &rarr; 20%</div></div>
+          <div><div class="pillar-metric-label">Активные гиды РФ</div><div class="pillar-metric-value">x2 за 18 мес.</div></div>
+          <div><div class="pillar-metric-label">NPS гидов</div><div class="pillar-metric-value">&gt; 50</div></div>
         </div>
       </div>
     </div>
@@ -359,17 +399,18 @@
     <div class="pillar-item">
       <div class="pillar-header">
         <span class="pillar-num">02</span>
-        <span class="pillar-title">Аттестованный маркетплейс</span>
+        <span class="pillar-title">Оцифровка офлайна &mdash; 95% рынка</span>
       </div>
-      <div class="pillar-subtitle">Рост оборота: +30% за счёт доверия и инбаунда</div>
+      <div class="pillar-subtitle">Рост оборота: +50% за счёт захвата офлайн-сегмента</div>
       <div class="pillar-body">
-        <p class="pillar-text"><strong>Ситуация:</strong> 11 100 аттестованных гидов на всю Россию. Массовый уход в тень. Ни одна платформа не сделала аттестацию конкурентным преимуществом.</p>
-        <p class="pillar-text"><strong>Решение:</strong> Стать первой платформой, где <strong>100% гидов верифицированы по реестру Минэкономразвития</strong>. Бейдж &laquo;Аттестован&raquo; на каждой карточке. Партнёрство с региональными центрами аттестации. Бесплатный сервис подготовки к аттестации для гидов, которые придут на платформу. Интеграция API реестра для автоматической проверки.</p>
-        <p class="pillar-text"><strong>Почему это x-фактор:</strong> Корпоративные клиенты, госструктуры, школьные группы &mdash; им нужна гарантия легальности. Tripster этого не делает. RUSSPASS делает, но неповоротливо. Sputnik8 может стать &laquo;белой&raquo; альтернативой.</p>
+        <div class="correction">Новый столп в v2: заменяет &laquo;аттестованный маркетплейс&raquo; (аттестация = compliance, не moat)</div>
+        <p class="pillar-text"><strong>Ситуация:</strong> Онлайн-доля рынка экскурсий в РФ &mdash; всего 5% (~15,5 млрд из 311 млрд руб.). В Европе &mdash; 25%. Потенциал роста &mdash; x5. Большинство экскурсий продаются через турбюро, отели, стойки на вокзалах, сарафан.</p>
+        <p class="pillar-text"><strong>Решение:</strong> Массовый онбординг офлайн-гидов: бесплатная фотосъёмка, помощь с описанием, обучение. Виджет бронирования для сайтов отелей, турбаз, санаториев &mdash; white-label. QR-коды в точках продаж (вокзалы, аэропорты, лобби отелей) с прямой ссылкой на бронирование. Партнёрство с региональными ТИЦ (Туристско-информационные центры).</p>
+        <p class="pillar-text"><strong>Почему это x-фактор:</strong> У Sputnik8 уже 28 020 экскурсий &mdash; каталог больше, чем у Tripster. Проблема не в предложении, а в том, что 95% клиентов покупают офлайн. Кто приведёт их в онлайн, тот захватит рынок.</p>
         <div class="pillar-metrics">
-          <div><div class="pillar-metric-label">Верификация</div><div class="pillar-metric-value">100% гидов</div></div>
-          <div><div class="pillar-metric-label">Подготовка</div><div class="pillar-metric-value">500 гидов/год</div></div>
-          <div><div class="pillar-metric-label">B2B-контракты</div><div class="pillar-metric-value">50+ в год 1</div></div>
+          <div><div class="pillar-metric-label">Онлайн-доля</div><div class="pillar-metric-value">5% &rarr; 12%</div></div>
+          <div><div class="pillar-metric-label">QR-точки</div><div class="pillar-metric-value">2 000+</div></div>
+          <div><div class="pillar-metric-label">Виджеты</div><div class="pillar-metric-value">500+ отелей</div></div>
         </div>
       </div>
     </div>
@@ -379,15 +420,16 @@
         <span class="pillar-num">03</span>
         <span class="pillar-title">Въездной туризм: мультиязычность</span>
       </div>
-      <div class="pillar-subtitle">Рост оборота: +50% &mdash; новый рынок, почти нулевая конкуренция</div>
+      <div class="pillar-subtitle">Рост оборота: +35% &mdash; подтверждённый рост потока, но с оговорками</div>
       <div class="pillar-body">
-        <p class="pillar-text"><strong>Ситуация:</strong> Въездной поток +37% в начале 2026. 5 млн иностранцев в год, Россия &mdash; 6-е место UNWTO. Но 49% называют языковой барьер главной проблемой. После ухода Booking, GetYourGuide, Viator &mdash; вакуум. Ни одна российская платформа не закрыла нишу.</p>
-        <p class="pillar-text"><strong>Решение:</strong> Полноценная мультиязычная версия: EN, ZH, AR, HI, FA. AI-перевод описаний экскурсий. Интеграция WeChat Pay, Alipay, UnionPay. Партнёрство с инбаунд-операторами. SEO на целевых языках. Листинг на китайских агрегаторах (Ctrip, Fliggy).</p>
-        <p class="pillar-text"><strong>Почему это x-фактор:</strong> Средний чек иностранца в 3x выше внутреннего. Китайские туристы +54% запросов. Вьетнамские +83%. Индийские &mdash; быстрорастущий сегмент. Рынок огромный и пустой.</p>
+        <div class="correction">Скорректировано в v2: средний чек x2 (не x3), фокус на B2B с операторами, а не прямой B2C</div>
+        <p class="pillar-text"><strong>Ситуация:</strong> Въездной поток: 4,8&ndash;5,6 млн туристов в 2025 (+15% YoY). Янв&ndash;фев 2026: +37%. Цель правительства: 16 млн к 2030. Данные подтверждены Черняшенко, Решетниковым, Ведомостями, АТОР. После ухода GetYourGuide, Viator &mdash; вакуум.</p>
+        <p class="pillar-text"><strong>Реалистичная оценка:</strong> Средний чек иностранца ~x2 vs внутреннего (не x3, как в v1). Китайские туристы (50,8% потока) бронируют через Trip.com/Ctrip/Fliggy &mdash; прямой B2C-захват нереалистичен. Большинство едут группами через операторов.</p>
+        <p class="pillar-text"><strong>Решение:</strong> Не строить собственный B2C для китайцев, а стать <strong>API-поставщиком для китайских OTA</strong> (Ctrip, Fliggy, Mafengwo). EN-версия для самостоятельных путешественников из СНГ, Ближнего Востока, Индии. Интеграция Alipay, WeChat Pay, UnionPay. Партнёрства с инбаунд-операторами как B2B-канал.</p>
         <div class="pillar-metrics">
-          <div><div class="pillar-metric-label">Языки</div><div class="pillar-metric-value">EN, ZH, AR, HI, FA</div></div>
-          <div><div class="pillar-metric-label">Целевой рынок</div><div class="pillar-metric-value">5 млн туристов</div></div>
-          <div><div class="pillar-metric-label">Ср. чек инбаунд</div><div class="pillar-metric-value">x3 vs внутр.</div></div>
+          <div><div class="pillar-metric-label">Фокус</div><div class="pillar-metric-value">API &rarr; OTA</div></div>
+          <div><div class="pillar-metric-label">Целевой рынок</div><div class="pillar-metric-value">5+ млн туристов</div></div>
+          <div><div class="pillar-metric-label">Ср. чек инбаунд</div><div class="pillar-metric-value">x2 vs внутр.</div></div>
         </div>
       </div>
     </div>
@@ -395,17 +437,18 @@
     <div class="pillar-item">
       <div class="pillar-header">
         <span class="pillar-num">04</span>
-        <span class="pillar-title">AI-персонализация и новые форматы</span>
+        <span class="pillar-title">Demand engine: маркетинг и конверсия</span>
       </div>
-      <div class="pillar-subtitle">Рост оборота: +35% за счёт конверсии и новых сегментов</div>
+      <div class="pillar-subtitle">Рост оборота: +40% за счёт привлечения аудитории и роста конверсии</div>
       <div class="pillar-body">
-        <p class="pillar-text"><strong>Ситуация:</strong> Только 10% россиян используют ИИ для поездок, но трафик +25% и 41% зумеров доверяют ИИ больше друзей. Классический сити-тур умирает (спрос &minus;20%). Туристы хотят &laquo;просто гулять&raquo; с 1&ndash;2 экскурсиями максимум. Slow travel +330%.</p>
-        <p class="pillar-text"><strong>Решение:</strong> AI-консьерж &laquo;Спутник&raquo; &mdash; чат-бот, который подбирает экскурсии по интересам, бюджету, дате, локации. Микроэкскурсии 1&ndash;2 часа (ответ на рост цен). Self-guided аудиоэкскурсии (масштабируемый продукт без гида). Промышленные экскурсии (2,2 млн рынок без B2C-продукта). Астротуризм и цифровой детокс &mdash; трендовые форматы.</p>
-        <p class="pillar-text"><strong>Конверсия:</strong> Персонализация увеличивает конверсию в бронирование на 20&ndash;40% (бенчмарк travel-индустрии).</p>
+        <div class="correction">Заменяет &laquo;AI-персонализацию&raquo; из v1 (AI = table stakes, не столп)</div>
+        <p class="pillar-text"><strong>Ситуация:</strong> У Sputnik8 каталог больше Tripster (28K vs 22K), но аудитория кратно меньше (6,5 млн у Tripster). Проблема &mdash; не supply, а demand. SEO, контент-маркетинг, brand awareness &mdash; всё проигрывает Tripster.</p>
+        <p class="pillar-text"><strong>Решение:</strong> Агрессивный контент-маркетинг: блог, YouTube, Telegram, Дзен &mdash; &laquo;куда поехать&raquo; + conversion to booking. SEO-ревизия: каталог 28K экскурсий должен генерировать органический трафик. Реферальная программа для гидов (гид приводит клиентов &mdash; сниженная комиссия). AI-рекомендации как инструмент конверсии (не столп, а фича): &laquo;Спутник-консьерж&raquo; в чате. Партнёрство с Т-Банком (5% кешбэк на экскурсии), СберПутешествия.</p>
+        <p class="pillar-text"><strong>Метрика успеха:</strong> Рост ежемесячного трафика в 3x. Конверсия визит&rarr;бронирование +30% за счёт UX и персонализации.</p>
         <div class="pillar-metrics">
-          <div><div class="pillar-metric-label">AI-консьерж</div><div class="pillar-metric-value">Q3 2026</div></div>
-          <div><div class="pillar-metric-label">Микроэкскурсии</div><div class="pillar-metric-value">5 000+ SKU</div></div>
+          <div><div class="pillar-metric-label">Трафик</div><div class="pillar-metric-value">x3 за 18 мес.</div></div>
           <div><div class="pillar-metric-label">Конверсия</div><div class="pillar-metric-value">+30%</div></div>
+          <div><div class="pillar-metric-label">Кешбэк-партнёры</div><div class="pillar-metric-value">3+</div></div>
         </div>
       </div>
     </div>
@@ -413,17 +456,18 @@
     <div class="pillar-item">
       <div class="pillar-header">
         <span class="pillar-num">05</span>
-        <span class="pillar-title">B2B + автотуризм: каналы дистрибуции</span>
+        <span class="pillar-title">B2B и новые форматы</span>
       </div>
-      <div class="pillar-subtitle">Рост оборота: +45% за счёт новых каналов продаж</div>
+      <div class="pillar-subtitle">Рост оборота: +35% за счёт корпоратива, микроэкскурсий, аудиогидов</div>
       <div class="pillar-body">
-        <p class="pillar-text"><strong>Ситуация:</strong> 32 млн автопоездок (43% всех) &mdash; нет платформы экскурсий &laquo;по пути&raquo;. Корпоративный/MICE сегмент растёт +10&ndash;15%. Т-Банк даёт 5% кешбэк на экскурсии. Яндекс Путешествия ищут контент.</p>
-        <p class="pillar-text"><strong>Решение:</strong> API для интеграции с навигаторами (Яндекс.Навигатор, 2ГИС) &mdash; экскурсии &laquo;рядом&raquo; и &laquo;по пути&raquo;. White-label B2B: корпоративный портал для HR (тимбилдинг, MICE). Партнёрство с банками (Т-Путешествия, СберПутешествия) &mdash; эксклюзивные кешбэки. Партнёрство с отелями &mdash; виджет бронирования в lobby-экранах и на сайтах отелей.</p>
-        <p class="pillar-text"><strong>Экономика:</strong> B2B-каналы дают стабильный повторный трафик без затрат на привлечение. CAC в 3&ndash;5x ниже, чем SEO/контекст.</p>
+        <div class="correction">Скорректировано в v2: убран &laquo;автотуризм через навигатор&raquo; (zero precedent)</div>
+        <p class="pillar-text"><strong>Ситуация:</strong> MICE-сегмент вырос +35% в H1 2025. Корпоративный travel &mdash; 1,05 трлн руб. Микроэкскурсии (1&ndash;2 часа, 500&ndash;1500 руб.) &mdash; ответ на рост цен и тренд slow travel (+330%). Self-guided аудиоэкскурсии &mdash; масштабируемый продукт без гида.</p>
+        <p class="pillar-text"><strong>Решение:</strong> Корпоративный B2B-портал: тимбилдинг, MICE, договор + счёт + закрывающие в один клик. Микроэкскурсии: новый формат 500&ndash;1500 руб., импульсная покупка. Self-guided аудиоэкскурсии: покрытие 500+ городов, маржа 80%+, партнёрство с WeGoTrip или собственная разработка. Промышленные экскурсии: 2,2 млн посетителей, рост x2,7 &mdash; партнёрство с ТПП РФ.</p>
+        <p class="pillar-text"><strong>Почему убран автотуризм:</strong> Интеграция бронирования экскурсий в навигатор &mdash; 0 прецедентов в мире. Непроверенный пользовательский паттерн. Зависимость от партнёра (Яндекс/2ГИС), который контролирует UX и take rate. Возможен как P3-эксперимент, но не как столп.</p>
         <div class="pillar-metrics">
-          <div><div class="pillar-metric-label">API-партнёры</div><div class="pillar-metric-value">10+ к Q2 2027</div></div>
-          <div><div class="pillar-metric-label">B2B корпоратив</div><div class="pillar-metric-value">200+ компаний</div></div>
-          <div><div class="pillar-metric-label">Доля B2B</div><div class="pillar-metric-value">25% оборота</div></div>
+          <div><div class="pillar-metric-label">B2B-компании</div><div class="pillar-metric-value">200+ к 2028</div></div>
+          <div><div class="pillar-metric-label">Микроэкскурсии</div><div class="pillar-metric-value">5 000+ SKU</div></div>
+          <div><div class="pillar-metric-label">Аудиогиды</div><div class="pillar-metric-value">500+ городов</div></div>
         </div>
       </div>
     </div>
@@ -435,80 +479,80 @@
 <div class="section" id="initiatives">
   <div class="section-header">
     <h2>Тактические инициативы</h2>
-    <p>12 конкретных действий с приоритетами и ожидаемым эффектом</p>
+    <p>12 конкретных действий &mdash; пересмотрены после аудита</p>
   </div>
   <div class="init-grid">
     <div class="init-card">
       <div class="init-priority p1">P1 &bull; Q2 2026</div>
-      <h4>Снижение наценки до 20&ndash;25%</h4>
-      <p>Радикальный разворот unit-экономики. Меньше маржа с экскурсии &mdash; больше гидов, больше предложений, больше оборот. Volume play.</p>
-      <div class="init-impact"><strong>Эффект</strong>Приток 500+ новых гидов за 6 мес. Рост каталога на 40%</div>
+      <h4>Новый CEO + PR-перезапуск</h4>
+      <p>Публичное назначение нового руководителя. Интервью Forbes/РБК. Серия материалов &laquo;Новый Sputnik8&raquo;. Дистанцирование от дела основателя.</p>
+      <div class="init-impact"><strong>Эффект</strong>Нейтрализация репутационного удара. Сигнал гидам и рынку</div>
     </div>
     <div class="init-card">
       <div class="init-priority p1">P1 &bull; Q2 2026</div>
-      <h4>Новый CEO + PR-перезапуск</h4>
-      <p>Публичное назначение нового руководителя с отраслевым весом. Интервью Forbes/РБК. Серия материалов &laquo;Новый Sputnik8&raquo;.</p>
-      <div class="init-impact"><strong>Эффект</strong>Нейтрализация репутационного удара. Сигнал рынку о серьёзности намерений</div>
+      <h4>&laquo;Хартия стабильности&raquo;</h4>
+      <p>Фиксация комиссии 20% и правил платформы на 24 месяца. Публичный документ. Гарантия: если правила меняются &mdash; гид может уйти с компенсацией.</p>
+      <div class="init-impact"><strong>Эффект</strong>Главное отличие от Tripster (там правила менялись, комиссия росла с 16% до 25%)</div>
     </div>
     <div class="init-card">
       <div class="init-priority p1">P1 &bull; Q3 2026</div>
-      <h4>Верификация по реестру гидов</h4>
-      <p>Интеграция с реестром Минэкономразвития. Бейдж &laquo;Аттестован&raquo;. Маркетинг: &laquo;Единственная платформа с 100% проверенными гидами&raquo;.</p>
-      <div class="init-impact"><strong>Эффект</strong>Корпоративные и госзаказы. Доверие потребителей. Регуляторный моат</div>
+      <h4>Эскроу + страхование</h4>
+      <p>Гид получает оплату даже при неявке клиента. Клиент &mdash; автовозврат при отмене. Страховка ответственности на каждую экскурсию.</p>
+      <div class="init-impact"><strong>Эффект</strong>Уникальный value proposition. Ни Tripster, ни другие этого не делают</div>
     </div>
     <div class="init-card">
       <div class="init-priority p1">P1 &bull; Q3 2026</div>
-      <h4>Мультиязычная версия (EN + ZH)</h4>
-      <p>Перевод платформы и ТОП-2000 экскурсий. AI-перевод остальных. WeChat Pay + Alipay. SEO на английском и китайском.</p>
-      <div class="init-impact"><strong>Эффект</strong>Захват вакуума после ухода GetYourGuide/Viator. Средний чек x3</div>
+      <h4>SEO-ревизия каталога 28K</h4>
+      <p>28 020 экскурсий должны генерировать органический трафик. Уникальные метатеги, schema markup, landing pages по городам и тематикам.</p>
+      <div class="init-impact"><strong>Эффект</strong>Каталог больше Tripster, но трафик меньше &mdash; значит SEO недоработан. Потенциал x2&ndash;3 по органике</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p1">P1 &bull; Q3 2026</div>
+      <h4>QR-коды + виджеты (офлайн &rarr; онлайн)</h4>
+      <p>QR-стойки в аэропортах, вокзалах, отелях. White-label виджет бронирования для 500+ отелей и санаториев. Партнёрство с региональными ТИЦ.</p>
+      <div class="init-impact"><strong>Эффект</strong>Захват 95% рынка, который покупает офлайн. Low CAC, high intent</div>
     </div>
     <div class="init-card">
       <div class="init-priority p2">P2 &bull; Q4 2026</div>
-      <h4>AI-консьерж &laquo;Спутник&raquo;</h4>
-      <p>Чат-бот подбора экскурсий. &laquo;Я в Казани на 2 дня с ребёнком, бюджет 5000&raquo; &rarr; персональная подборка с бронированием.</p>
-      <div class="init-impact"><strong>Эффект</strong>Конверсия +30%. Снижение нагрузки на саппорт. PR-история</div>
+      <h4>API для китайских OTA</h4>
+      <p>Стать поставщиком контента для Ctrip, Fliggy, Mafengwo &mdash; не пытаться конкурировать с ними за B2C. Интеграция Alipay/WeChat Pay.</p>
+      <div class="init-impact"><strong>Эффект</strong>Доступ к 50,8% въездного потока без затрат на привлечение</div>
     </div>
     <div class="init-card">
       <div class="init-priority p2">P2 &bull; Q4 2026</div>
       <h4>Микроэкскурсии 1&ndash;2 часа</h4>
-      <p>Новый формат: короткие, дешёвые (500&ndash;1500 руб.), импульсная покупка. Ответ на рост цен и тренд slow travel. &laquo;Экскурсия за обеденный перерыв&raquo;.</p>
+      <p>Новый формат: 500&ndash;1500 руб., импульсная покупка. &laquo;Экскурсия за обеденный перерыв&raquo;. Ответ на рост цен и slow travel.</p>
       <div class="init-impact"><strong>Эффект</strong>Новая аудитория, которая не покупает стандартные туры. +5 000 SKU</div>
     </div>
     <div class="init-card">
       <div class="init-priority p2">P2 &bull; Q1 2027</div>
-      <h4>Гарантия оплаты и эскроу</h4>
-      <p>Гид получает оплату даже при неявке клиента. Клиент получает авто-возврат при отмене гидом. Эскроу через банк-партнёр.</p>
-      <div class="init-impact"><strong>Эффект</strong>Ключевое отличие от Tripster. Лояльность гидов и клиентов</div>
-    </div>
-    <div class="init-card">
-      <div class="init-priority p2">P2 &bull; Q1 2027</div>
-      <h4>API для автотуризма</h4>
-      <p>Виджет &laquo;Экскурсии рядом&raquo; для навигаторов и travel-приложений. 32 млн автопоездок &mdash; показ экскурсий &laquo;по пути&raquo; и &laquo;в радиусе 50 км&raquo;.</p>
-      <div class="init-impact"><strong>Эффект</strong>Канал с минимальным CAC. 500K+ показов/мес через партнёров</div>
+      <h4>EN-версия + Ближний Восток</h4>
+      <p>Полная EN-версия для самостоятельных путешественников. AR-версия для растущего потока из Саудовской Аравии, ОАЭ, Омана, Катара.</p>
+      <div class="init-impact"><strong>Эффект</strong>Захват non-China инбаунда. Меньше конкуренция, выше конверсия B2C</div>
     </div>
     <div class="init-card">
       <div class="init-priority p2">P2 &bull; Q1 2027</div>
       <h4>Корпоративный портал (B2B)</h4>
-      <p>White-label для HR: тимбилдинг, корпоративные экскурсии, MICE. Договор, счёт, закрывающие документы &mdash; в один клик.</p>
+      <p>White-label для HR: тимбилдинг, MICE. Договор, счёт, закрывающие &mdash; в один клик. MICE +35% в H1 2025.</p>
       <div class="init-impact"><strong>Эффект</strong>Стабильный повторный revenue. Средний чек B2B в 5&ndash;10x выше B2C</div>
+    </div>
+    <div class="init-card">
+      <div class="init-priority p2">P2 &bull; Q1 2027</div>
+      <h4>Контент-маркетинг + Telegram</h4>
+      <p>Блог, YouTube, Дзен, Telegram-канал: &laquo;куда поехать&raquo; с конверсией в бронирование. Реферальная программа для гидов.</p>
+      <div class="init-impact"><strong>Эффект</strong>Органический трафик x3. Снижение CAC в 2&ndash;3 раза</div>
     </div>
     <div class="init-card">
       <div class="init-priority p3">P3 &bull; Q2 2027</div>
       <h4>Self-guided аудиоэкскурсии</h4>
-      <p>Масштабируемый продукт без гида. Маржинальность 80%+. Покрытие малых городов без найма гидов. Партнёрство с WeGoTrip или собственная разработка.</p>
+      <p>Масштабируемый продукт без гида. Маржа 80%+. Покрытие малых городов. Партнёрство с WeGoTrip или собственная разработка.</p>
       <div class="init-impact"><strong>Эффект</strong>Покрытие 500+ городов. Маржинальный revenue stream</div>
     </div>
     <div class="init-card">
       <div class="init-priority p3">P3 &bull; Q2 2027</div>
       <h4>Промышленные экскурсии</h4>
-      <p>2,2 млн посетителей, рост x2,7. Системного продукта нет. Партнёрство с ТПП РФ. Онлайн-бронирование на заводы, фермы, виноградники.</p>
-      <div class="init-impact"><strong>Эффект</strong>Уникальная ниша. Первый агрегатор промтуризма. PR-история</div>
-    </div>
-    <div class="init-card">
-      <div class="init-priority p3">P3 &bull; Q3 2027</div>
-      <h4>Арабский, хинди, фарси</h4>
-      <p>Вторая волна мультиязычности. Иран, Индия, Ближний Восток &mdash; быстрорастущие рынки въездного туризма. Интеграция локальных платёжных систем.</p>
-      <div class="init-impact"><strong>Эффект</strong>Расширение TAM въездного на 40%. Опережение конкурентов</div>
+      <p>2,2 млн посетителей, рост x2,7. Партнёрство с ТПП РФ. Онлайн-бронирование на заводы, фермы, виноградники.</p>
+      <div class="init-impact"><strong>Эффект</strong>Уникальная ниша. Первый агрегатор промтуризма</div>
     </div>
   </div>
 </div>
@@ -518,22 +562,22 @@
   <div class="section">
     <div class="section-header">
       <h2>Roadmap</h2>
-      <p>3 фазы от перезапуска до лидерства. 30 месяцев до x3</p>
+      <p>3 фазы. Фокус сдвинут с supply на demand и доверие</p>
     </div>
 
     <div class="timeline-phase">
       <div class="timeline-left">
         <div class="timeline-period">Фаза 1</div>
-        <div class="timeline-name">Перезапуск</div>
+        <div class="timeline-name">Доверие</div>
         <div style="font-size:13px;color:#666;margin-top:4px">Q2&ndash;Q4 2026</div>
       </div>
       <div class="timeline-right">
         <div class="timeline-item">Назначение нового CEO, PR-кампания &laquo;Новый Sputnik8&raquo;</div>
-        <div class="timeline-item">Снижение наценки 50% &rarr; 20&ndash;25%. Фиксация правил на 12 мес.</div>
+        <div class="timeline-item">&laquo;Хартия стабильности&raquo;: фиксация комиссии 20% и правил на 24 мес.</div>
+        <div class="timeline-item">Эскроу-система + страхование ответственности на все экскурсии</div>
+        <div class="timeline-item">SEO-ревизия каталога 28K экскурсий</div>
+        <div class="timeline-item">QR-коды в 500+ точках + виджеты для отелей</div>
         <div class="timeline-item">Программа &laquo;Возвращение&raquo; &mdash; re-onboarding ушедших гидов</div>
-        <div class="timeline-item">Верификация гидов по реестру Минэкономразвития</div>
-        <div class="timeline-item">Запуск EN + ZH версий, интеграция WeChat Pay / Alipay</div>
-        <div class="timeline-item">MVP AI-консьержа &laquo;Спутник&raquo;</div>
         <div class="timeline-target">Цель: 630 млн оборота (+40%)</div>
       </div>
     </div>
@@ -545,12 +589,12 @@
         <div style="font-size:13px;color:#666;margin-top:4px">Q1&ndash;Q3 2027</div>
       </div>
       <div class="timeline-right">
-        <div class="timeline-item">Микроэкскурсии: запуск 5 000 SKU по 500&ndash;1500 руб.</div>
-        <div class="timeline-item">Эскроу-система и гарантия оплаты гидам</div>
-        <div class="timeline-item">API для навигаторов и travel-приложений</div>
+        <div class="timeline-item">API-интеграция с Ctrip/Fliggy для китайского инбаунда</div>
+        <div class="timeline-item">EN + AR версии для самостоятельных путешественников</div>
+        <div class="timeline-item">Микроэкскурсии: 5 000 SKU по 500&ndash;1500 руб.</div>
         <div class="timeline-item">Корпоративный B2B-портал, 100+ компаний</div>
-        <div class="timeline-item">Self-guided аудиоэкскурсии: 500+ городов</div>
-        <div class="timeline-item">Промышленные экскурсии: партнёрство с ТПП РФ</div>
+        <div class="timeline-item">Контент-маркетинг: YouTube, Telegram, Дзен &mdash; трафик x3</div>
+        <div class="timeline-item">QR-точки &rarr; 2 000+, виджеты &rarr; 500+ отелей</div>
         <div class="timeline-target">Цель: 950 млн оборота (x2,1 от базы)</div>
       </div>
     </div>
@@ -562,11 +606,11 @@
         <div style="font-size:13px;color:#666;margin-top:4px">Q4 2027 &ndash; Q4 2028</div>
       </div>
       <div class="timeline-right">
-        <div class="timeline-item">3-я волна мультиязычности: AR, HI, FA</div>
-        <div class="timeline-item">200+ B2B-контрактов. 25% оборота из корпоративного канала</div>
-        <div class="timeline-item">AI-персонализация: рекомендации, dynamic pricing, upsell</div>
+        <div class="timeline-item">Self-guided аудиоэкскурсии: 500+ городов</div>
+        <div class="timeline-item">200+ B2B-контрактов. 20% оборота из корпоративного канала</div>
+        <div class="timeline-item">Промышленные экскурсии: партнёрство с ТПП РФ</div>
         <div class="timeline-item">Инклюзивные экскурсии: 11 млн потенциальных клиентов</div>
-        <div class="timeline-item">Рассмотрение привлечения стратегического инвестора / M&A</div>
+        <div class="timeline-item">Стратегический выбор: привлечение инвестора или M&A</div>
         <div class="timeline-target">Цель: 1,35 млрд оборота (x3 от базы)</div>
       </div>
     </div>
@@ -577,32 +621,37 @@
 <div class="section" id="financials">
   <div class="section-header">
     <h2>Финансовая модель</h2>
-    <p>Декомпозиция x3: откуда приходят деньги</p>
+    <p>Пересчитана с реальным take rate 24% (v1 использовала 50%)</p>
   </div>
+
+  <div class="factcheck warning">
+    <strong>Ключевая коррекция:</strong> В v1 revenue считался как 450М &times; 50% = 225М. Реальный take rate = 24%, значит текущий revenue &asymp; 108М. Снижение до 20% = revenue 90М при том же GMV. Стратегия x3 по GMV при take rate 20% даёт revenue 270М (x2,5 от текущего). Рост revenue возможен только через рост объёма.
+  </div>
+
   <table class="fin-table">
     <thead>
       <tr>
         <th>Источник роста</th>
         <th>Механизм</th>
         <th>Вклад в оборот</th>
-        <th>% от целевого</th>
+        <th>Уровень доверия</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td>Органический рост базы</td><td>Больше гидов (x3,7), ниже наценка, больше предложений</td><td class="val">+180 млн</td><td>13%</td></tr>
-      <tr><td>Въездной туризм (EN, ZH)</td><td>Новый рынок, ср. чек x3, вакуум после ухода международных</td><td class="val">+225 млн</td><td>17%</td></tr>
-      <tr><td>AI-персонализация + конверсия</td><td>Рост CR на 30%, upsell, динамическое ценообразование</td><td class="val">+135 млн</td><td>10%</td></tr>
-      <tr><td>Микроэкскурсии</td><td>Новый формат, новая аудитория, импульсные покупки</td><td class="val">+110 млн</td><td>8%</td></tr>
-      <tr><td>B2B / корпоративный</td><td>White-label, MICE, тимбилдинг, ср. чек x5&ndash;10</td><td class="val">+160 млн</td><td>12%</td></tr>
-      <tr><td>API-партнёрства (автотуризм)</td><td>Навигаторы, отели, банки. Low CAC, high volume</td><td class="val">+90 млн</td><td>7%</td></tr>
-      <tr><td>Self-guided / аудио</td><td>Масштабируемый, маржа 80%+, малые города</td><td class="val">+50 млн</td><td>4%</td></tr>
-      <tr class="highlight"><td><strong>Итого прирост</strong></td><td></td><td class="val">+900 млн</td><td>67%</td></tr>
-      <tr class="highlight"><td><strong>Итого оборот 2028</strong></td><td></td><td class="val">1,35 млрд</td><td>100%</td></tr>
+      <tr><td>Оцифровка офлайна (QR + виджеты)</td><td>Захват 95% рынка, который покупает офлайн. Low CAC</td><td class="val">+225 млн</td><td>ОЦЕНКА</td></tr>
+      <tr><td>SEO + контент-маркетинг</td><td>Каталог 28K = потенциал органики. Трафик x3</td><td class="val">+135 млн</td><td>ОЦЕНКА</td></tr>
+      <tr><td>Въездной туризм (API + EN/AR)</td><td>API для Ctrip + EN/AR B2C. Ср. чек x2</td><td class="val">+180 млн</td><td>ФАКТ (поток) / ОЦЕНКА (конверсия)</td></tr>
+      <tr><td>Микроэкскурсии</td><td>Новый формат, импульсные покупки, 500&ndash;1500 руб.</td><td class="val">+110 млн</td><td>ГИПОТЕЗА</td></tr>
+      <tr><td>B2B / корпоративный</td><td>MICE +35%, white-label, ср. чек x5&ndash;10</td><td class="val">+135 млн</td><td>ОЦЕНКА</td></tr>
+      <tr><td>Доверие + re-onboarding гидов</td><td>Возврат гидов, стабильные правила, эскроу</td><td class="val">+65 млн</td><td>ОЦЕНКА</td></tr>
+      <tr><td>Аудиогиды + промтуризм</td><td>Масштабируемый, маржа 80%+, малые города</td><td class="val">+50 млн</td><td>ГИПОТЕЗА</td></tr>
+      <tr class="highlight"><td><strong>Итого прирост</strong></td><td></td><td class="val">+900 млн</td><td></td></tr>
+      <tr class="highlight"><td><strong>Итого GMV 2028</strong></td><td></td><td class="val">1,35 млрд</td><td></td></tr>
     </tbody>
   </table>
 
   <div style="margin-top:48px">
-    <h3 style="font-size:22px;font-weight:800;margin-bottom:24px">Unit-экономика: до и после</h3>
+    <h3 style="font-size:22px;font-weight:800;margin-bottom:24px">Unit-экономика: до и после (скорректированная)</h3>
     <table class="fin-table">
       <thead>
         <tr>
@@ -614,16 +663,18 @@
       </thead>
       <tbody>
         <tr><td>Оборот (GMV)</td><td class="val">~450 млн</td><td class="val">1 350 млн</td><td class="val">x3,0</td></tr>
-        <tr><td>Наценка / take rate</td><td class="val">~50%</td><td class="val">~22%</td><td class="val">&minus;28 п.п.</td></tr>
-        <tr><td>Выручка (revenue)</td><td class="val">~225 млн</td><td class="val">~297 млн</td><td class="val">+32%</td></tr>
-        <tr><td>Кол-во гидов</td><td class="val">800</td><td class="val">3 000</td><td class="val">x3,7</td></tr>
+        <tr><td>Take rate</td><td class="val">~24%</td><td class="val">~20%</td><td class="val">&minus;4 п.п.</td></tr>
+        <tr><td>Выручка (revenue)</td><td class="val">~108 млн</td><td class="val">~270 млн</td><td class="val">x2,5</td></tr>
+        <tr><td>Зарегистр. гидов</td><td class="val">24 378</td><td class="val">40 000+</td><td class="val">+64%</td></tr>
+        <tr><td>Активных гидов РФ</td><td class="val">~2 000 (оценка)</td><td class="val">~6 000</td><td class="val">x3</td></tr>
         <tr><td>Кол-во бронирований</td><td class="val">~200K</td><td class="val">~700K</td><td class="val">x3,5</td></tr>
         <tr><td>Средний чек</td><td class="val">~2 250</td><td class="val">~1 930</td><td class="val">&minus;14%</td></tr>
-        <tr><td>Доля B2B</td><td class="val">~5%</td><td class="val">~25%</td><td class="val">+20 п.п.</td></tr>
-        <tr><td>Доля инбаунд</td><td class="val">~3%</td><td class="val">~20%</td><td class="val">+17 п.п.</td></tr>
+        <tr><td>Доля B2B</td><td class="val">~5%</td><td class="val">~20%</td><td class="val">+15 п.п.</td></tr>
+        <tr><td>Доля инбаунд</td><td class="val">~3%</td><td class="val">~15%</td><td class="val">+12 п.п.</td></tr>
+        <tr><td>Онлайн-доля рынка</td><td class="val">~3% (от онлайн)</td><td class="val">~7%</td><td class="val">+4 п.п.</td></tr>
       </tbody>
     </table>
-    <p style="font-size:14px;color:#666;margin-top:16px;line-height:1.6"><strong>Важно:</strong> Снижение take rate с 50% до 22% означает, что выручка (revenue) растёт медленнее оборота: x1,3 вместо x3. Но это сознательный trade-off: здоровая экономика привлекает гидов, а оборот x3 создаёт стоимость бизнеса для инвестора/покупателя. При привлечении инвестора оценка будет по GMV, а не по revenue.</p>
+    <p style="font-size:14px;color:#666;margin-top:16px;line-height:1.6"><strong>Важно:</strong> Снижение take rate с 24% до 20% &mdash; сознательный trade-off (&minus;4 п.п., не &minus;28 п.п. как в v1). Revenue растёт x2,5 при GMV x3. Экономика здоровее, чем в v1: не нужно компенсировать обвал маржи, достаточно наращивать объём.</p>
   </div>
 </div>
 
@@ -632,15 +683,15 @@
   <div class="section">
     <div class="section-header">
       <h2>Риски и митигация</h2>
-      <p>Что может пойти не так и как к этому подготовиться</p>
+      <p>Пересмотрены после аудита. Убраны устаревшие, добавлены реальные</p>
     </div>
-    <div class="risk-item"><span class="risk-severity high">Высокий</span><span class="risk-label">Корпорации (МТС, Яндекс) заходят в экскурсии раньше</span><span class="risk-mitigation">Ускорить Фазу 1. Стать M&A-целью, а не жертвой. Наращивать supply (гидов) &mdash; его сложнее скопировать</span></div>
-    <div class="risk-item"><span class="risk-severity high">Высокий</span><span class="risk-label">Снижение наценки не компенсируется объёмом</span><span class="risk-mitigation">Пилот в 3 городах перед полным rollout. Мониторинг unit-экономики помесячно. Точка безубыточности &mdash; 6 мес.</span></div>
-    <div class="risk-item"><span class="risk-severity high">Высокий</span><span class="risk-label">Гиды не вернутся после репутационного удара</span><span class="risk-mitigation">Бонусы первые 3 мес. Персональный re-onboarding. Публичные гарантии стабильности правил</span></div>
-    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">Падение внутреннего туризма продолжается</span><span class="risk-mitigation">Диверсификация: инбаунд (столп 03) + зарубежные экскурсии. Не зависеть от одного рынка</span></div>
-    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">RUSSPASS заберёт аттестованных гидов</span><span class="risk-mitigation">Предложить лучшие условия (комиссия, оплата, удобство). RUSSPASS бюрократичен &mdash; это наш шанс</span></div>
-    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">Рубль укрепляется &mdash; инбаунд становится дорогим</span><span class="risk-mitigation">Гибкое ценообразование в валюте. Фокус на value-for-money, а не на дешевизну</span></div>
-    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">AI-решение не даёт прироста конверсии</span><span class="risk-mitigation">MVP за 2 мес., A/B-тест на 10% трафика. Не инвестировать в масштаб до подтверждения ROI</span></div>
+    <div class="risk-item"><span class="risk-severity high">Высокий</span><span class="risk-label">Яндекс серьёзно заходит в экскурсии (пока &mdash; 14 подборок, но ресурсы безграничны)</span><span class="risk-mitigation">Supply lock-in: эксклюзивные условия для топ-гидов. Или стать M&A-целью осознанно. Стратегический выбор &mdash; Фаза 3</span></div>
+    <div class="risk-item"><span class="risk-severity high">Высокий</span><span class="risk-label">Гиды не вернутся после репутационного удара (дело Кима)</span><span class="risk-mitigation">&laquo;Хартия стабильности&raquo; + эскроу + страховка. Персональный re-onboarding. Новый CEO = новое лицо</span></div>
+    <div class="risk-item"><span class="risk-severity high">Высокий</span><span class="risk-label">Оцифровка офлайна идёт медленнее (привычка покупать на месте)</span><span class="risk-mitigation">Пилот в 3 городах. Измерение конверсии QR-кодов. Корректировка через 6 мес.</span></div>
+    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">API-интеграция с Ctrip/Fliggy &mdash; долгие переговоры, техническая сложность</span><span class="risk-mitigation">Параллельно строить EN/AR B2C для non-China инбаунда. Не зависеть от одного канала</span></div>
+    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">Tripster ответит агрессивно: снизит комиссию, запустит эскроу</span><span class="risk-mitigation">First-mover advantage: пока Tripster копирует, мы захватываем офлайн и инбаунд</span></div>
+    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">GMV 450М &mdash; неверифицируемая оценка, реальный размер может быть иным</span><span class="risk-mitigation">Стратегия работает при любом базовом GMV: фокус на кратность роста (x3), а не абсолют</span></div>
+    <div class="risk-item"><span class="risk-severity medium">Средний</span><span class="risk-label">Падение внутреннего туризма (&minus;5% в 2025)</span><span class="risk-mitigation">Диверсификация: инбаунд (столп 03) + оцифровка офлайна (столп 02) &mdash; рост за счёт доли, а не рынка</span></div>
   </div>
 </div>
 
@@ -649,13 +700,36 @@
   <div class="section-header">
     <h2>Одно решение,<br>которое определит всё</h2>
   </div>
-  <p style="font-size:20px;line-height:1.7;max-width:800px;margin-bottom:32px">Снижение наценки с 50% до 20&ndash;25% &mdash; это не просто ценовое решение. Это заявление о намерениях. Это сигнал гидам: &laquo;Мы изменились&raquo;. Это единственный способ запустить маховик: <strong>больше гидов &rarr; больше предложений &rarr; больше клиентов &rarr; ещё больше гидов</strong>.</p>
-  <p style="font-size:20px;line-height:1.7;max-width:800px;margin-bottom:32px">Tripster берёт 20&ndash;30%. Sputnik8 берёт до 50%. Пока этот разрыв существует, все остальные инициативы &mdash; косметика.</p>
-  <p style="font-size:20px;line-height:1.7;max-width:800px;font-weight:700">Начните с этого. Остальное приложится.</p>
+  <div class="correction" style="margin-bottom:24px">В v1 здесь было &laquo;снизить комиссию с 50% до 20&ndash;25%&raquo;. Это было ошибкой &mdash; комиссия уже 24%. Реальное решение &mdash; другое.</div>
+  <p style="font-size:20px;line-height:1.7;max-width:800px;margin-bottom:32px">Публично назначить нового CEO и подписать &laquo;Хартию стабильности&raquo; &mdash; фиксация правил и комиссии на 24 месяца. Это не просто кадровое решение. Это заявление: <strong>&laquo;Sputnik8 &mdash; другая компания&raquo;</strong>.</p>
+  <p style="font-size:20px;line-height:1.7;max-width:800px;margin-bottom:32px">После дела основателя (5,5 лет, 8 погибших) платформа &mdash; токсичный бренд для гидов и партнёров. Ни одна тактическая инициатива не сработает, если не решить проблему доверия. Новый CEO + Хартия &mdash; это единственный способ запустить маховик: <strong>доверие &rarr; возврат гидов &rarr; рост предложения &rarr; рост клиентов</strong>.</p>
+  <p style="font-size:20px;line-height:1.7;max-width:800px;margin-bottom:32px">У Sputnik8 уже больше экскурсий (28K), чем у Tripster (22K). Каталог есть. Доверия &mdash; нет.</p>
+  <p style="font-size:20px;line-height:1.7;max-width:800px;font-weight:700">Начните с доверия. Остальное приложится.</p>
+</div>
+
+<!-- Sources -->
+<div class="section" style="padding-top:0">
+  <details style="font-size:13px;color:#666;line-height:1.8">
+    <summary style="font-weight:700;cursor:pointer;margin-bottom:12px">Источники верификации (14 источников)</summary>
+    <p>1. sputnik8.com/ru/pages/guides-conditions &mdash; комиссия 24%+, мин. 200 руб.</p>
+    <p>2. sputnik8.com/ru/pages/komissiya-sputnik8 &mdash; детали расчёта комиссии</p>
+    <p>3. experience.tripster.ru/about/faq &mdash; комиссия 20%, штрафы, условия</p>
+    <p>4. sputnik8.com/ru &mdash; 28 020 экскурсий, 24 378 гидов, 1 093 города</p>
+    <p>5. Google Play Tripster &mdash; 6,5 млн пользователей, 22K+ экскурсий, 700K+ отзывов</p>
+    <p>6. Коммерсантъ &mdash; въездной туризм 5,6 млн, рост в 1,5 раза</p>
+    <p>7. Ведомости &mdash; въездной турпоток +15% в 2025</p>
+    <p>8. Интерфакс (Черняшенко) &mdash; 4,8 млн иностранных туристов в 2025</p>
+    <p>9. Минэкономразвития &mdash; реестр: 10 170 гидов на 01.01.2025</p>
+    <p>10. Profi.Travel &mdash; МТС свернула Travel, декабрь 2024</p>
+    <p>11. Travelpayouts / Gidmark &mdash; онлайн-доля рынка экскурсий = 5%</p>
+    <p>12. TAdviser &mdash; рынок экскурсий 311 млрд руб. (2024)</p>
+    <p>13. Коммерсантъ &mdash; MICE +35% в H1 2025</p>
+    <p>14. Forbes, CNews, vc.ru &mdash; дело Кима: 5,5 лет, ст. 238 УК, 28.04.2025</p>
+  </details>
 </div>
 
 <footer>
-  <p>Sputnik8 Growth Strategy &mdash; \u0410\u043F\u0440\u0435\u043B\u044C 2026 &mdash; Based on 5D Market Research</p>
+  <p>Sputnik8 Growth Strategy v2 &mdash; Verified &amp; Challenged &mdash; Апрель 2026</p>
 </footer>
 
 </body>
